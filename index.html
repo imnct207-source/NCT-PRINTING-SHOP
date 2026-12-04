@@ -737,10 +737,20 @@
               <i class="fa-solid fa-sliders text-cyan-400"></i> 1. Thông Số Nhựa, Độ Đặc & Số Lượng
             </h3>
 
-            <!-- Material Selector Grid -->
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Chọn Loại Nhựa & Màu Sắc</label>
-              <div id="material-selector-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-56 overflow-y-auto pr-1"></div>
+            <!-- Material & Color Separate Dropdowns -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="quote-material-select" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Chọn Loại Nhựa *</label>
+                <select id="quote-material-select" onchange="selectMaterial(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-bold text-white outline-none focus:ring-2 focus:ring-cyan-500"></select>
+              </div>
+              <div>
+                <label for="quote-color-select" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Chọn Màu Sắc *</label>
+                <select id="quote-color-select" onchange="handleCustomColorSelectChange('quote')" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-bold text-white outline-none focus:ring-2 focus:ring-cyan-500"></select>
+              </div>
+            </div>
+            <div id="quote-custom-color-wrap" class="hidden">
+              <label for="quote-custom-color-input" class="block text-xs font-bold text-orange-300 mb-1">Nhập màu sắc bạn muốn đặt in *</label>
+              <input id="quote-custom-color-input" type="text" placeholder="VD: Xanh rêu nhám, Tím ánh kim, Vàng đồng..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-orange-500/50 text-sm text-white placeholder-slate-500 outline-none focus:ring-2 focus:ring-orange-500" />
             </div>
 
             <!-- Infill + Quantity -->
@@ -1424,14 +1434,37 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-400 mb-1">Loại nhựa mặc định *</label>
-                <input id="prod-material" type="text" required value="PLA+ Nhám Cao Cấp" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:ring-2 focus:ring-cyan-500" />
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Mô tả chi tiết *</label>
+              <input id="prod-desc" type="text" required placeholder="Mô tả kích thước, công dụng, bề mặt hoàn thiện..." class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:ring-2 focus:ring-cyan-500" />
+            </div>
+
+            <!-- Multi-Select Checklists: Loại Nhựa & Màu Sắc hỗ trợ cho sản phẩm -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+              <div class="bg-slate-950 rounded-xl border border-slate-800 p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
+                    <i class="fa-solid fa-layer-group"></i> Tích chọn các Loại Nhựa in được *
+                  </label>
+                  <div class="flex gap-1.5">
+                    <button type="button" onclick="toggleAllProdCheckboxes('prod-mat-cb', true)" class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-200">Chọn hết</button>
+                    <button type="button" onclick="toggleAllProdCheckboxes('prod-mat-cb', false)" class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-400">Bỏ hết</button>
+                  </div>
+                </div>
+                <div id="prod-materials-checklist" class="flex flex-wrap gap-2"></div>
               </div>
-              <div class="sm:col-span-2">
-                <label class="block text-xs font-semibold text-slate-400 mb-1">Mô tả chi tiết *</label>
-                <input id="prod-desc" type="text" required placeholder="Mô tả kích thước, công dụng, bề mặt hoàn thiện..." class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:ring-2 focus:ring-cyan-500" />
+
+              <div class="bg-slate-950 rounded-xl border border-slate-800 p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="text-xs font-bold text-orange-300 flex items-center gap-1.5">
+                    <i class="fa-solid fa-palette"></i> Tích chọn các Màu Sắc in được *
+                  </label>
+                  <div class="flex gap-1.5">
+                    <button type="button" onclick="toggleAllProdCheckboxes('prod-col-cb', true)" class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-200">Chọn hết</button>
+                    <button type="button" onclick="toggleAllProdCheckboxes('prod-col-cb', false)" class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-400">Bỏ hết</button>
+                  </div>
+                </div>
+                <div id="prod-colors-checklist" class="flex flex-wrap gap-2"></div>
               </div>
             </div>
 
@@ -1487,27 +1520,17 @@
           </div>
         </div>
 
-        <!-- Admin Sub 3: Materials CRUD -->
+        <!-- Admin Sub 3: Materials & Colors CRUD -->
         <div id="admin-sub-materials" class="admin-sub-section hidden space-y-5">
+          <!-- Add Material Form (Text Input) -->
           <form id="add-material-form" onsubmit="handleAddMaterial(event)" class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
             <h3 class="font-bold text-white mb-3 flex items-center gap-2">
-              <i class="fa-solid fa-plus-circle text-cyan-400"></i> Thêm Vật Liệu Nhựa Mới
+              <i class="fa-solid fa-plus-circle text-cyan-400"></i> Thêm Loại Nhựa Mới (Nhập chữ)
             </h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 items-end">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
               <div>
-                <label class="block text-xs font-semibold text-slate-400 mb-1">Tên nhựa *</label>
-                <input id="mat-name" type="text" required placeholder="VD: PLA+ Bóng" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:ring-2 focus:ring-cyan-500" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-400 mb-1">Tên màu *</label>
-                <input id="mat-color-name" type="text" required placeholder="VD: Xanh Cyan" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:ring-2 focus:ring-cyan-500" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-400 mb-1">Mã màu (Hex)</label>
-                <div class="flex items-center gap-2 border border-slate-700 rounded-xl px-2 py-1 bg-slate-950">
-                  <input id="mat-hex" type="color" value="#06b6d4" class="w-8 h-7 rounded cursor-pointer border-0 bg-transparent" />
-                  <span id="mat-hex-label" class="text-xs font-mono text-slate-300">#06b6d4</span>
-                </div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Tên loại nhựa *</label>
+                <input id="mat-name" type="text" required placeholder="VD: PLA+ Bóng, PETG..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:ring-2 focus:ring-cyan-500" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-400 mb-1">Giá / gram (VNĐ) *</label>
@@ -1527,12 +1550,29 @@
             </div>
           </form>
 
+          <!-- Manage Colors Form (Text Input) -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-swatchbook text-orange-400"></i> Quản Lý Danh Sách Màu Sắc (Tách riêng — Nhập chữ)
+              </h3>
+              <span id="admin-colors-count" class="text-xs font-bold text-cyan-300">0 màu</span>
+            </div>
+            <form onsubmit="handleAddColor(event)" class="flex flex-col sm:flex-row gap-2.5">
+              <input id="new-color-input" type="text" required placeholder="Nhập tên màu (có thể nhập nhiều màu cách nhau dấu phẩy, VD: Đen Nhám, Trắng Sứ, Xanh Dương)..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 outline-none focus:ring-2 focus:ring-orange-500" />
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-extrabold text-sm transition shrink-0">
+                <i class="fa-solid fa-plus mr-1"></i> Thêm Màu Sắc
+              </button>
+            </form>
+            <div id="admin-colors-list" class="flex flex-wrap gap-2"></div>
+          </div>
+
           <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse">
                 <thead>
                   <tr class="bg-slate-950/70 text-slate-400 text-xs uppercase tracking-wider border-b border-slate-800">
-                    <th class="py-3 px-4">Loại Nhựa & Màu Sắc</th>
+                    <th class="py-3 px-4">Loại Nhựa</th>
                     <th class="py-3 px-4">Đơn Giá (VNĐ/g)</th>
                     <th class="py-3 px-4">Tỷ Trọng</th>
                     <th class="py-3 px-4">Tồn Kho (Gram)</th>
@@ -1940,16 +1980,24 @@
           <div id="modal-prod-thumbs" class="hidden flex items-center gap-2 overflow-x-auto pt-2 border-t border-slate-800/80"></div>
         </div>
 
-        <!-- Material & Quantity -->
+        <!-- Material, Color & Quantity -->
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-          <div class="sm:col-span-8">
-            <label class="block text-xs font-bold text-slate-400 mb-1">Chọn loại nhựa & màu sắc *</label>
-            <select id="modal-prod-material" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:ring-2 focus:ring-cyan-500"></select>
+          <div class="sm:col-span-5">
+            <label class="block text-xs font-bold text-slate-400 mb-1">Loại nhựa *</label>
+            <select id="modal-prod-material" required class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:ring-2 focus:ring-cyan-500"></select>
           </div>
           <div class="sm:col-span-4">
-            <label class="block text-xs font-bold text-slate-400 mb-1">Số lượng *</label>
-            <input id="modal-prod-qty" type="number" min="1" max="1000" value="1" oninput="updateProductModalPricing()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-extrabold text-white outline-none focus:ring-2 focus:ring-cyan-500" />
+            <label class="block text-xs font-bold text-slate-400 mb-1">Màu sắc *</label>
+            <select id="modal-prod-color" required onchange="handleCustomColorSelectChange('modal')" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:ring-2 focus:ring-cyan-500"></select>
           </div>
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-bold text-slate-400 mb-1">Số lượng *</label>
+            <input id="modal-prod-qty" type="number" min="1" max="1000" value="1" oninput="updateProductModalPricing()" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-extrabold text-white outline-none focus:ring-2 focus:ring-cyan-500" />
+          </div>
+        </div>
+        <div id="modal-custom-color-wrap" class="hidden">
+          <label class="block text-xs font-bold text-orange-300 mb-1">Nhập màu sắc bạn muốn đặt in *</label>
+          <input id="modal-custom-color-input" type="text" placeholder="VD: Xanh rêu nhám, Tím ánh kim, Vàng đồng..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-orange-500/50 text-sm text-white placeholder-slate-500 outline-none focus:ring-2 focus:ring-orange-500" />
         </div>
 
         <!-- SIGNATURE CUSTOMIZATION SECTION -->
@@ -2497,7 +2545,7 @@
        0. CẤU HÌNH ĐỒNG BỘ CLOUD (GOOGLE APPS SCRIPT)
        >>> Đã gắn sẵn URL Web App Google Apps Script của NCT 3D SHOP!
     ========================================================================= */
-    const CLOUD_SYNC_URL = 'https://script.google.com/macros/s/AKfycbz6K5YKUjYcywcRWdJqbfOyCF_hTDcnuVvnFxIXLX_juF6unFnKyNwRSZ_W1mF94WtPpg/exec';
+    const CLOUD_SYNC_URL = 'https://script.google.com/macros/s/AKfycbx8e5QrJgDODPpyzV2N6nbAmXizAU-BttcEsViklDdhmErGFOh53rtQWSrMW2QN4D6aIA/exec';
     const GOOGLE_OAUTH_CLIENT_ID = '150082449813-uo8tb7f14a2nja6koclvaocq9h2ve282.apps.googleusercontent.com';
 
     /* =========================================================================
@@ -2562,6 +2610,10 @@
           dob: '1998-05-20',
           address: '48 Lê Lợi, Hải Châu, Đà Nẵng'
         }
+      ],
+      colors: [
+        'Đen Carbon', 'Trắng Sứ', 'Xanh Cyan Neon', 'Cam Công Nghiệp',
+        'Xám Titan', 'Đỏ Đô', 'Vàng Gold', 'Xanh Lá', 'Hồng Pastel'
       ],
       materials: [
         { id: 'MAT-1', name: 'PLA+ Nhám Cao Cấp', colorName: 'Đen Carbon', hex: '#1e293b', pricePerGram: 600, density: 1.24, stockGrams: 3500, status: 'Còn hàng' },
@@ -2980,6 +3032,10 @@
       parsed.materials.forEach(m => {
         if (typeof m.stockGrams !== 'number' || Number.isNaN(m.stockGrams)) m.stockGrams = 2000;
       });
+      if (!Array.isArray(parsed.colors) || parsed.colors.length === 0) {
+        const fromMats = parsed.materials.map(m => String(m.colorName || '').trim()).filter(Boolean);
+        parsed.colors = Array.from(new Set([...fromMats, ...DEFAULT_DATA.colors]));
+      }
       if (!Array.isArray(parsed.products)) parsed.products = JSON.parse(JSON.stringify(DEFAULT_DATA.products));
       parsed.products.forEach((p, idx) => {
         if (!Array.isArray(p.images) || p.images.length === 0) {
@@ -2995,7 +3051,7 @@
       if (!Array.isArray(parsed.orders)) parsed.orders = [];
       if (!Array.isArray(parsed.customers)) parsed.customers = [];
       if (!Array.isArray(parsed.reviews)) parsed.reviews = JSON.parse(JSON.stringify(DEFAULT_DATA.reviews));
-      if (CLOUD_SYNC_URL && !parsed.config.appsScriptUrl) parsed.config.appsScriptUrl = CLOUD_SYNC_URL;
+      if (CLOUD_SYNC_URL) parsed.config.appsScriptUrl = CLOUD_SYNC_URL;
       return parsed;
     }
 
@@ -3523,6 +3579,7 @@
 const SS = SpreadsheetApp.getActiveSpreadsheet();
 const STORE_SHEET = 'DB_Store';
 const LOG_SHEET = 'Orders_Log';
+const ADMIN_NOTIFY_EMAIL = 'truong.nguyencong207@gmail.com';
 const DRIVE_ROOT_FOLDER = 'NCT_3D_SHOP_Drive_Data';
 const DRIVE_IMAGES_FOLDER = 'NCT_3D_SHOP_Images';
 const DRIVE_DB_FILENAME = 'NCT_3D_SHOP_DB.json';
@@ -3658,6 +3715,51 @@ function syncReadableOrdersLog(orders) {
   sh.getRange(1, 1, all.length, headers[0].length).setValues(all);
 }
 
+function sendNewOrderEmailToAdmin(order) {
+  try {
+    if (!ADMIN_NOTIFY_EMAIL || !order) return;
+    const fmtMoney = function(n) {
+      return Number(n || 0).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.') + ' đ';
+    };
+    const deliveryText = order.deliveryMethod === 'pickup'
+      ? 'Tới Shop lấy trực tiếp (0 đ)'
+      : ('Đặt Ship (' + ((order.shippingFee || 0) === 0 ? 'FREESHIP 0 đ' : fmtMoney(order.shippingFee)) + ') — ' + (order.address || ''));
+    const sig = order.signature || {};
+    let sigText = 'Không có';
+    if (sig.type === 'text') sigText = 'In chữ/tên: "' + (sig.text || '') + '"';
+    else if (sig.type === 'logo') sigText = 'In Logo: ' + (sig.logoName || 'File đính kèm');
+
+    const subject = '🔔 [NCT 3D SHOP] Đơn hàng mới: ' + (order.id || '') + ' — ' + (order.customerName || 'Khách') + ' (' + fmtMoney(order.total) + ')';
+    const htmlBody = ''
+      + '<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">'
+      + '  <div style="background:#0f172a;color:#ffffff;padding:18px 22px;">'
+      + '    <h2 style="margin:0;color:#22d3ee;">NCT 3D SHOP — CÓ ĐƠN HÀNG MỚI!</h2>'
+      + '    <p style="margin:6px 0 0;font-size:13px;color:#cbd5e1;">Mã đơn: <strong style="color:#fb923c;">' + (order.id || '') + '</strong> • ' + (order.date || '') + '</p>'
+      + '  </div>'
+      + '  <div style="padding:20px 22px;font-size:14px;color:#0f172a;line-height:1.6;">'
+      + '    <table style="width:100%;border-collapse:collapse;">'
+      + '      <tr><td style="padding:6px 0;color:#64748b;width:150px;">Khách hàng:</td><td style="padding:6px 0;"><strong>' + (order.customerName || '') + '</strong></td></tr>'
+      + '      <tr><td style="padding:6px 0;color:#64748b;">Số điện thoại:</td><td style="padding:6px 0;"><strong>' + (order.phone || '') + '</strong></td></tr>'
+      + '      <tr><td style="padding:6px 0;color:#64748b;">Email Google:</td><td style="padding:6px 0;">' + (order.customerEmail || '—') + '</td></tr>'
+      + '      <tr><td style="padding:6px 0;color:#64748b;">Nhận hàng:</td><td style="padding:6px 0;">' + deliveryText + '</td></tr>'
+      + '      <tr><td style="padding:6px 0;color:#64748b;">Sản phẩm:</td><td style="padding:6px 0;"><strong>' + (order.detail || '') + '</strong></td></tr>'
+      + '      <tr><td style="padding:6px 0;color:#64748b;">Loại nhựa & Màu:</td><td style="padding:6px 0;">' + (order.material || '') + ' (' + (order.totalWeight || 0) + 'g)</td></tr>'
+      + '      <tr><td style="padding:6px 0;color:#64748b;">Signature:</td><td style="padding:6px 0;">' + sigText + '</td></tr>'
+      + '      <tr><td style="padding:6px 0;color:#64748b;">Ghi chú:</td><td style="padding:6px 0;">' + (order.note || 'Không có') + '</td></tr>'
+      + '      <tr style="border-top:2px solid #e2e8f0;"><td style="padding:12px 0;font-weight:bold;">TỔNG THANH TOÁN:</td><td style="padding:12px 0;font-size:18px;font-weight:900;color:#ea580c;">' + fmtMoney(order.total) + '</td></tr>'
+      + '    </table>'
+      + '    <p style="margin-top:16px;font-size:12px;color:#64748b;">Mở trang Quản Trị NCT 3D SHOP để xác nhận đơn và cập nhật tiến độ in cho khách.</p>'
+      + '  </div>'
+      + '</div>';
+
+    MailApp.sendEmail({
+      to: ADMIN_NOTIFY_EMAIL,
+      subject: subject,
+      htmlBody: htmlBody
+    });
+  } catch (err) {}
+}
+
 function jsonOut(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
@@ -3726,6 +3828,7 @@ function doPost(e) {
         }
       }
       writeDbToDriveAndSheet(db);
+      sendNewOrderEmailToAdmin(order);
       return jsonOut({ status: 'ok' });
     }
 
@@ -4805,10 +4908,25 @@ function doPost(e) {
       document.getElementById('modal-prod-qty').value = 1;
 
       const matSelect = document.getElementById('modal-prod-material');
+      const colorSelect = document.getElementById('modal-prod-color');
       const avail = getAvailableMaterials();
-      matSelect.innerHTML = avail.map(m =>
-        `<option value="${m.name} - ${m.colorName}">${m.name} — ${m.colorName}</option>`
+      const allMatNames = Array.from(new Set(avail.map(m => m.name)));
+      const allowedMats = (Array.isArray(prod.allowedMaterials) && prod.allowedMaterials.length > 0)
+        ? prod.allowedMaterials
+        : allMatNames;
+      matSelect.innerHTML = allowedMats.map(name =>
+        `<option value="${escapeHtmlSafe(name)}">${escapeHtmlSafe(name)}</option>`
       ).join('');
+      if (colorSelect) {
+        const allColors = getAvailableColors();
+        const allowedCols = (Array.isArray(prod.allowedColors) && prod.allowedColors.length > 0)
+          ? prod.allowedColors
+          : allColors;
+        colorSelect.innerHTML = allowedCols.map(c =>
+          `<option value="${escapeHtmlSafe(c)}">${escapeHtmlSafe(c)}</option>`
+        ).join('') + `<option value="__other__">🎨 Khác (Tự nhập màu muốn in)...</option>`;
+        handleCustomColorSelectChange('modal');
+      }
       // Reset Signature & DOB state, prefill Google Name
       document.querySelector('input[name="m-sig-type"][value="none"]').checked = true;
       document.getElementById('m-sig-text-input').value = '';
@@ -5129,6 +5247,13 @@ function doPost(e) {
       const prefix = selectedProductForModal.source === 'shop' ? '⭐ Shop' : '🔗 MakerWorld';
       const promoTag = pricing.isDiscounted ? ` [CTKM -${pricing.discountPercent}%]` : '';
 
+      const chosenColor = getSelectedColorValue('modal');
+      if (!chosenColor) {
+        showToast('Vui lòng nhập màu sắc bạn muốn đặt in!', 'error');
+        document.getElementById('modal-custom-color-input')?.focus();
+        return;
+      }
+
       const newOrder = {
         id: orderCode,
         date: getCurrentDateTimeStr(),
@@ -5140,6 +5265,8 @@ function doPost(e) {
         productId: selectedProductForModal.id,
         productName: selectedProductForModal.name,
         detail: `${prefix}: ${selectedProductForModal.name} (SL: ${qty})${promoTag}`,
+        material: `${document.getElementById('modal-prod-material').value} — Màu: ${chosenColor}`,
+        color: chosenColor,
         weightPerUnit: selectedProductForModal.weight,
         qty: qty,
         totalWeight: selectedProductForModal.weight * qty,
@@ -5512,26 +5639,63 @@ function doPost(e) {
       return found;
     }
 
-    function renderMaterialSelector() {
-      const container = document.getElementById('material-selector-grid');
-      const avail = getAvailableMaterials();
-      if (avail.length === 0) {
-        container.innerHTML = `<div class="col-span-2 text-xs text-rose-400 p-3 bg-rose-950/40 rounded-xl">Hiện tất cả loại nhựa đang hết hàng.</div>`;
-        return;
+    function getAvailableColors() {
+      const list = (db && Array.isArray(db.colors) && db.colors.length > 0)
+        ? db.colors
+        : DEFAULT_DATA.colors;
+      return list.filter(c => String(c || '').trim().length > 0);
+    }
+
+    function handleCustomColorSelectChange(ctx) {
+      const selId = ctx === 'modal' ? 'modal-prod-color' : 'quote-color-select';
+      const wrapId = ctx === 'modal' ? 'modal-custom-color-wrap' : 'quote-custom-color-wrap';
+      const inputId = ctx === 'modal' ? 'modal-custom-color-input' : 'quote-custom-color-input';
+      const sel = document.getElementById(selId);
+      const wrap = document.getElementById(wrapId);
+      const inp = document.getElementById(inputId);
+      const isOther = Boolean(sel && sel.value === '__other__');
+      if (wrap) wrap.classList.toggle('hidden', !isOther);
+      if (inp) {
+        inp.required = isOther;
+        if (!isOther) inp.value = '';
+        else setTimeout(() => inp.focus(), 50);
       }
-      const current = getSelectedMaterial();
-      container.innerHTML = avail.map(m => {
-        const active = current && m.id === current.id;
-        return `
-          <button type="button" onclick="selectMaterial('${m.id}')"
-            class="flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition-all ${active ? 'border-cyan-400 bg-cyan-500/15' : 'border-slate-800 bg-slate-950 hover:border-slate-600'}">
-            <span class="w-6 h-6 rounded-full border border-slate-600 shrink-0 shadow-inner" style="background-color: ${m.hex}"></span>
-            <div class="min-w-0 flex-1">
-              <div class="text-xs font-bold text-white truncate">${m.name}</div>
-              <div class="text-[11px] text-slate-400 truncate">${m.colorName} • <strong class="text-cyan-300">${m.pricePerGram.toLocaleString('vi-VN')}đ/g</strong></div>
-            </div>
-          </button>`;
-      }).join('');
+    }
+
+    function getSelectedColorValue(ctx) {
+      const selId = ctx === 'modal' ? 'modal-prod-color' : 'quote-color-select';
+      const inputId = ctx === 'modal' ? 'modal-custom-color-input' : 'quote-custom-color-input';
+      const sel = document.getElementById(selId);
+      if (!sel) return 'Mặc định';
+      if (sel.value === '__other__') {
+        const custom = (document.getElementById(inputId)?.value || '').trim();
+        return custom ? `${custom} (Màu khác)` : '';
+      }
+      return sel.value || 'Mặc định';
+    }
+
+    function renderMaterialSelector() {
+      const matSel = document.getElementById('quote-material-select');
+      const colorSel = document.getElementById('quote-color-select');
+      const avail = getAvailableMaterials();
+      if (matSel) {
+        if (avail.length === 0) {
+          matSel.innerHTML = `<option value="">Hiện tất cả loại nhựa đang hết hàng</option>`;
+        } else {
+          const current = getSelectedMaterial();
+          matSel.innerHTML = avail.map(m =>
+            `<option value="${m.id}" ${current && m.id === current.id ? 'selected' : ''}>${escapeHtmlSafe(m.name)} (${m.pricePerGram.toLocaleString('vi-VN')} đ/g)</option>`
+          ).join('');
+        }
+      }
+      if (colorSel) {
+        const prev = colorSel.value;
+        const colors = getAvailableColors();
+        colorSel.innerHTML = colors.map(c =>
+          `<option value="${escapeHtmlSafe(c)}" ${prev === c ? 'selected' : ''}>${escapeHtmlSafe(c)}</option>`
+        ).join('') + `<option value="__other__" ${prev === '__other__' ? 'selected' : ''}>🎨 Khác (Tự nhập màu muốn in)...</option>`;
+        handleCustomColorSelectChange('quote');
+      }
     }
 
     function selectMaterial(matId) {
@@ -5704,6 +5868,13 @@ function doPost(e) {
         return;
       }
 
+      const chosenQuoteColor = getSelectedColorValue('quote');
+      if (!chosenQuoteColor) {
+        showToast('Vui lòng nhập màu sắc bạn muốn đặt in!', 'error');
+        document.getElementById('quote-custom-color-input')?.focus();
+        return;
+      }
+
       const newOrder = {
         id: orderCode,
         date: getCurrentDateTimeStr(),
@@ -5714,7 +5885,8 @@ function doPost(e) {
         address: custAddress,
         detail: detailStr,
         link3d: link3d,
-        material: `${q.mat.name} - ${q.mat.colorName}`,
+        material: `${q.mat.name} — Màu: ${chosenQuoteColor}`,
+        color: chosenQuoteColor,
         weightPerUnit: Number(q.weightPerUnit.toFixed(1)),
         qty: q.qty,
         totalWeight: Number(q.totalWeight.toFixed(1)),
@@ -6095,6 +6267,8 @@ function doPost(e) {
       renderAdminCrm();
       renderAdminProductsTable();
       renderAdminMaterialsTable();
+      renderAdminColorsManager();
+      populateAdminProductMaterialAndColorDropdowns();
       renderAdminPromoPanel();
       renderAdminClosurePanel();
       loadAdminConfigForms();
@@ -6896,6 +7070,47 @@ function doPost(e) {
       renderAdminProductImagesGallery();
     }
 
+    function toggleAllProdCheckboxes(cls, checked) {
+      document.querySelectorAll(`.${cls}`).forEach(cb => { cb.checked = checked; });
+    }
+
+    function populateAdminProductMaterialAndColorDropdowns(selectedMats = null, selectedCols = null) {
+      const matWrap = document.getElementById('prod-materials-checklist');
+      const colWrap = document.getElementById('prod-colors-checklist');
+      const matNames = Array.from(new Set((db.materials || []).map(m => String(m.name || '').trim()).filter(Boolean)));
+      const colors = getAvailableColors();
+
+      if (matWrap) {
+        if (matNames.length === 0) {
+          matWrap.innerHTML = `<span class="text-xs text-slate-500">Chưa có loại nhựa nào (hãy thêm bên Quản Lý Vật Liệu Nhựa).</span>`;
+        } else {
+          matWrap.innerHTML = matNames.map(name => {
+            const isChecked = Array.isArray(selectedMats) ? selectedMats.includes(name) : true;
+            return `
+              <label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-400 text-xs font-bold text-slate-200 transition">
+                <input type="checkbox" class="prod-mat-cb accent-cyan-400 w-3.5 h-3.5 rounded cursor-pointer" value="${escapeHtmlSafe(name)}" ${isChecked ? 'checked' : ''} />
+                <span>${escapeHtmlSafe(name)}</span>
+              </label>`;
+          }).join('');
+        }
+      }
+
+      if (colWrap) {
+        if (colors.length === 0) {
+          colWrap.innerHTML = `<span class="text-xs text-slate-500">Chưa có màu nào (hãy thêm bên Quản Lý Vật Liệu Nhựa).</span>`;
+        } else {
+          colWrap.innerHTML = colors.map(c => {
+            const isChecked = Array.isArray(selectedCols) ? selectedCols.includes(c) : true;
+            return `
+              <label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-orange-400 text-xs font-bold text-slate-200 transition">
+                <input type="checkbox" class="prod-col-cb accent-orange-400 w-3.5 h-3.5 rounded cursor-pointer" value="${escapeHtmlSafe(c)}" ${isChecked ? 'checked' : ''} />
+                <span>${escapeHtmlSafe(c)}</span>
+              </label>`;
+          }).join('');
+        }
+      }
+    }
+
     function resetProductForm() {
       document.getElementById('product-crud-form').reset();
       document.getElementById('prod-edit-id').value = '';
@@ -6903,6 +7118,7 @@ function doPost(e) {
       document.getElementById('prod-stock').value = 10;
       document.querySelector('input[name="prod-source"][value="shop"]').checked = true;
       toggleMakerWorldUrlField();
+      populateAdminProductMaterialAndColorDropdowns(null, null);
       adminProductImages = [];
       renderAdminProductImagesGallery();
       document.getElementById('prod-form-heading').innerHTML = `<i class="fa-solid fa-plus-circle text-cyan-400"></i> Thêm Sản Phẩm Mẫu Mới`;
@@ -6923,7 +7139,13 @@ function doPost(e) {
       document.getElementById('prod-price').value = p.price;
       document.getElementById('prod-weight').value = p.weight;
       document.getElementById('prod-stock').value = typeof p.stock === 'number' ? p.stock : 10;
-      document.getElementById('prod-material').value = p.material;
+      const matsToCheck = Array.isArray(p.allowedMaterials) && p.allowedMaterials.length > 0
+        ? p.allowedMaterials
+        : (p.material ? p.material.split(',').map(s => s.trim()).filter(Boolean) : null);
+      const colsToCheck = Array.isArray(p.allowedColors) && p.allowedColors.length > 0
+        ? p.allowedColors
+        : (p.color ? p.color.split(',').map(s => s.trim()).filter(Boolean) : null);
+      populateAdminProductMaterialAndColorDropdowns(matsToCheck, colsToCheck);
       document.getElementById('prod-desc').value = p.desc;
 
       adminProductImages = [...getProductImages(p)];
@@ -6951,6 +7173,17 @@ function doPost(e) {
         ? [...adminProductImages]
         : [`https://placehold.co/640x420/0f172a/22d3ee?text=${encodeURIComponent(name.slice(0, 22))}`];
 
+      const checkedMats = Array.from(document.querySelectorAll('.prod-mat-cb:checked')).map(cb => cb.value);
+      const checkedCols = Array.from(document.querySelectorAll('.prod-col-cb:checked')).map(cb => cb.value);
+      if (checkedMats.length === 0) {
+        showToast('Vui lòng tích chọn ít nhất 1 Loại Nhựa cho sản phẩm!', 'error');
+        return;
+      }
+      if (checkedCols.length === 0) {
+        showToast('Vui lòng tích chọn ít nhất 1 Màu Sắc cho sản phẩm!', 'error');
+        return;
+      }
+
       const payload = {
         id: editId || ('PRD-' + Date.now()),
         code,
@@ -6961,7 +7194,10 @@ function doPost(e) {
         price: Number(document.getElementById('prod-price').value),
         weight: Number(document.getElementById('prod-weight').value),
         stock: Math.max(0, Number(document.getElementById('prod-stock').value) || 0),
-        material: document.getElementById('prod-material').value.trim(),
+        allowedMaterials: checkedMats,
+        allowedColors: checkedCols,
+        material: checkedMats.join(', '),
+        color: checkedCols.join(', '),
         desc: document.getElementById('prod-desc').value.trim(),
         img: finalImages[0],
         images: finalImages
@@ -7010,7 +7246,7 @@ function doPost(e) {
             </td>
             <td class="py-3 px-4 text-xs">
               <div class="font-bold ${p.weight > LOGO_MIN_WEIGHT ? 'text-emerald-400' : 'text-slate-300'}">${p.weight}g ${p.weight > LOGO_MIN_WEIGHT ? '(Hỗ trợ Logo)' : ''}</div>
-              <div class="text-slate-500">${p.material}</div>
+              <div class="text-slate-500">${escapeHtmlSafe(p.material)}${p.color ? ` • <span class="text-orange-300">${escapeHtmlSafe(p.color)}</span>` : ''}</div>
             </td>
             <td class="py-3 px-4">
               <div class="flex items-center gap-1.5">
@@ -7036,18 +7272,16 @@ function doPost(e) {
       });
     }
 
-    // --- Admin Materials ---
-    document.getElementById('mat-hex').addEventListener('input', (e) => {
-      document.getElementById('mat-hex-label').textContent = e.target.value;
-    });
-
+    // --- Admin Materials & Colors (Nhập chữ trực tiếp) ---
     function handleAddMaterial(e) {
       e.preventDefault();
+      const name = document.getElementById('mat-name').value.trim();
+      if (!name) return;
       const mat = {
         id: 'MAT-' + Date.now(),
-        name: document.getElementById('mat-name').value.trim(),
-        colorName: document.getElementById('mat-color-name').value.trim(),
-        hex: document.getElementById('mat-hex').value,
+        name,
+        colorName: '',
+        hex: '#06b6d4',
         pricePerGram: Number(document.getElementById('mat-price').value),
         density: Number(document.getElementById('mat-density').value),
         stockGrams: Math.max(0, Number(document.getElementById('mat-stock').value) || 0),
@@ -7056,12 +7290,69 @@ function doPost(e) {
       db.materials.push(mat);
       saveDatabase();
       e.target.reset();
-      document.getElementById('mat-hex').value = '#06b6d4';
-      document.getElementById('mat-hex-label').textContent = '#06b6d4';
+      document.getElementById('mat-price').value = 700;
+      document.getElementById('mat-density').value = 1.24;
       document.getElementById('mat-stock').value = 2000;
       renderAdminDashboard();
       renderMaterialSelector();
-      showToast(`Đã thêm nhựa "${mat.name} - ${mat.colorName}"`, 'success');
+      showToast(`Đã thêm loại nhựa "${mat.name}"`, 'success');
+    }
+
+    function renderAdminColorsManager() {
+      const container = document.getElementById('admin-colors-list');
+      const countEl = document.getElementById('admin-colors-count');
+      if (!container) return;
+      const colors = getAvailableColors();
+      if (countEl) countEl.textContent = `${colors.length} màu sắc`;
+      if (colors.length === 0) {
+        container.innerHTML = `<span class="text-xs text-slate-500">Chưa có màu sắc nào. Hãy nhập tên màu ở trên để thêm.</span>`;
+        return;
+      }
+      container.innerHTML = colors.map((c, idx) => `
+        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-slate-200">
+          <i class="fa-solid fa-droplet text-orange-400 text-[10px]"></i>
+          <span>${escapeHtmlSafe(c)}</span>
+          <button type="button" onclick="adminDeleteColor(${idx})" class="text-slate-500 hover:text-rose-400 transition ml-0.5" title="Xóa màu này">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </span>`).join('');
+    }
+
+    function handleAddColor(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-color-input');
+      const raw = (input?.value || '').trim();
+      if (!raw) return;
+      if (!Array.isArray(db.colors)) db.colors = [...DEFAULT_DATA.colors];
+      const parts = raw.split(',').map(s => s.trim()).filter(Boolean);
+      let added = 0;
+      parts.forEach(col => {
+        const exists = db.colors.some(x => String(x).toLowerCase() === col.toLowerCase());
+        if (!exists) {
+          db.colors.push(col);
+          added++;
+        }
+      });
+      input.value = '';
+      if (added > 0) {
+        saveDatabase();
+        renderAdminColorsManager();
+        populateAdminProductMaterialAndColorDropdowns();
+        renderMaterialSelector();
+        showToast(`Đã thêm ${added} màu sắc mới!`, 'success');
+      } else {
+        showToast('Màu sắc này đã có trong danh sách!', 'info');
+      }
+    }
+
+    function adminDeleteColor(idx) {
+      if (!Array.isArray(db.colors)) return;
+      const removed = db.colors.splice(idx, 1)[0];
+      saveDatabase();
+      renderAdminColorsManager();
+      populateAdminProductMaterialAndColorDropdowns();
+      renderMaterialSelector();
+      showToast(`Đã xóa màu "${removed}"`, 'info');
     }
 
     function renderAdminMaterialsTable() {
@@ -7071,13 +7362,7 @@ function doPost(e) {
         return `
         <tr class="hover:bg-slate-950/60 transition">
           <td class="py-3 px-4">
-            <div class="flex items-center gap-3">
-              <span class="w-7 h-7 rounded-full border border-slate-600 shrink-0" style="background-color:${m.hex}"></span>
-              <div>
-                <div class="font-bold text-white">${m.name}</div>
-                <div class="text-xs text-slate-400">${m.colorName} <span class="font-mono text-[10px]">(${m.hex})</span></div>
-              </div>
-            </div>
+            <div class="font-bold text-white">${escapeHtmlSafe(m.name)}</div>
           </td>
           <td class="py-3 px-4">
             <div class="flex items-center gap-1.5">
