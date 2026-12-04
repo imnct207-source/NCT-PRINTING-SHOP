@@ -996,26 +996,22 @@
     ============================================================ -->
     <section id="tab-admin" class="tab-section hidden space-y-6">
 
-      <!-- Login Box -->
-      <div id="admin-login-box" class="max-w-md mx-auto bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 mt-6 shadow-2xl">
+      <!-- Login Box: Xác Thực Mật Khẩu Cấp 2 (Chỉ hiện cho truong.nguyencong207@gmail.com sau khi đăng nhập Google) -->
+      <div id="admin-login-box" class="max-w-md mx-auto bg-slate-900 border border-orange-500/35 rounded-3xl p-6 sm:p-8 mt-6 shadow-2xl">
         <div class="text-center mb-6">
-          <div class="w-14 h-14 rounded-2xl bg-slate-950 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mx-auto mb-3 text-2xl shadow-lg">
-            <i class="fa-solid fa-user-shield"></i>
+          <div class="w-14 h-14 rounded-2xl bg-slate-950 border border-orange-500/40 text-orange-400 flex items-center justify-center mx-auto mb-3 text-2xl shadow-lg">
+            <i class="fa-solid fa-shield-halved"></i>
           </div>
-          <h1 class="font-display text-xl font-extrabold text-white">Quản Trị NCT 3D SHOP</h1>
-          <p class="text-xs text-slate-400 mt-1">Quản lý đơn hàng (xem file Logo & ghi chú), khuyến mãi, sản phẩm mẫu, nhựa & QR thanh toán.</p>
+          <h1 class="font-display text-xl font-extrabold text-white">Xác Thực Mật Khẩu Cấp 2</h1>
+          <p class="text-xs text-slate-400 mt-1">Tài khoản Google Admin <strong class="text-cyan-300">truong.nguyencong207@gmail.com</strong> đã xác thực. Vui lòng nhập Mật khẩu cấp 2 để vào Bảng Quản Trị.</p>
         </div>
         <form onsubmit="handleAdminLogin(event)" class="space-y-4">
           <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1.5">Mật khẩu quản trị</label>
-            <input id="admin-pass-input" type="password" required placeholder="Nhập mật khẩu..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:ring-2 focus:ring-cyan-500 outline-none" />
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Mật khẩu cấp 2 *</label>
+            <input id="admin-pass-input" type="password" required placeholder="Nhập mật khẩu cấp 2..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:ring-2 focus:ring-orange-500 outline-none" />
           </div>
-          <div class="px-3.5 py-2.5 rounded-xl bg-orange-500/10 border border-orange-500/30 text-orange-300 text-xs flex items-center gap-2">
-            <i class="fa-solid fa-key text-orange-400"></i>
-            <span>Mật khẩu demo mặc định: <strong class="font-black text-white">123456</strong></span>
-          </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-orange-500 hover:from-cyan-400 hover:to-orange-400 text-slate-950 font-black text-sm transition shadow-lg">
-            <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Đăng Nhập Quản Trị
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-slate-950 font-black text-sm transition shadow-lg">
+            <i class="fa-solid fa-unlock-keyhole mr-1.5"></i> Mở Khóa Quản Trị
           </button>
         </form>
       </div>
@@ -1783,7 +1779,7 @@
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-slate-400 mb-1">Danh sách Email Google được quyền Admin (cách nhau dấu phẩy) *</label>
-                  <input id="cfg-admin-emails" type="text" required readonly placeholder="truong.nguyencong207@gmail.com, im.nct207@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-cyan-300 outline-none focus:ring-2 focus:ring-cyan-500" />
+                  <input id="cfg-admin-emails" type="text" required readonly placeholder="truong.nguyencong207@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-cyan-300 outline-none focus:ring-2 focus:ring-cyan-500" />
                   <p class="text-[11px] text-slate-500 mt-1">Chỉ tài khoản đăng nhập đúng các email này mới nhìn thấy và truy cập được mục Quản Trị (Admin).</p>
                 </div>
                 <div>
@@ -2295,29 +2291,42 @@
           <i class="fa-solid fa-triangle-exclamation"></i> Chưa gắn Google OAuth Client ID
         </div>
         <p class="text-slate-300 leading-relaxed">
-          Để khách hàng và Admin đăng nhập bằng <strong>tài khoản Google / Gmail thật (có xác thực mật khẩu Google)</strong>, Chủ Shop cần dán <strong>Google Client ID</strong> trong mục <em>Quản Trị → Cấu Hình QR &amp; Hệ Thống</em> (hoặc biến <code class="text-cyan-300 font-mono">GOOGLE_OAUTH_CLIENT_ID</code> trong file code).
+          Vui lòng gắn <strong>Google Client ID</strong> vào biến <code class="text-cyan-300 font-mono">GOOGLE_OAUTH_CLIENT_ID</code> trong file code để bật nút đăng nhập Google chính thức.
         </p>
       </div>
+    </div>
+  </div>
 
-      <!-- Password-Protected Admin Setup Login (CHỈ dành cho 2 Gmail Admin + bắt buộc đúng Mật khẩu Admin) -->
-      <div class="pt-2 border-t border-slate-800 space-y-3">
-        <button type="button" onclick="toggleAdminPassLoginPanel()" class="w-full text-center text-[11px] font-bold text-slate-400 hover:text-orange-400 transition">
-          <i class="fa-solid fa-key mr-1"></i> Chủ Shop đăng nhập bằng Email Admin &amp; Mật khẩu
+  <!-- ==================== MODAL: XÁC THỰC MẬT KHẨU CẤP 2 CHO CẤU HÌNH QR & HỆ THỐNG ==================== -->
+  <div id="config-l2-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="bg-slate-900 border border-orange-500/40 rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center text-base shrink-0">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold text-white text-sm">Mật Khẩu Cấp 2</h3>
+            <p class="text-[11px] text-slate-400">Bảo vệ Cấu Hình QR &amp; Hệ Thống</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeConfigLevel2Modal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
         </button>
-        <form id="admin-pass-login-form" onsubmit="handleAdminPasswordLogin(event)" class="hidden space-y-3 bg-slate-950/90 border border-orange-500/30 rounded-2xl p-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1">Gmail Quản Trị *</label>
-            <input id="glogin-admin-email" type="email" required placeholder="truong.nguyencong207@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-orange-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1">Mật khẩu Quản Trị *</label>
-            <input id="glogin-admin-pass" type="password" required placeholder="Nhập mật khẩu Admin..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-orange-500 outline-none" />
-          </div>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
-            <i class="fa-solid fa-shield-halved"></i> Xác Thực Đăng Nhập Admin
-          </button>
-        </form>
       </div>
+
+      <form onsubmit="handleConfigLevel2Verify(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">Nhập mật khẩu cấp 2 để mở Cấu Hình QR &amp; Hệ Thống *</label>
+          <input id="config-l2-pass-input" type="password" required placeholder="Nhập mật khẩu cấp 2..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:ring-2 focus:ring-orange-500 outline-none" />
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeConfigLevel2Modal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs transition">Hủy</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-slate-950 font-black text-xs transition shadow-lg">
+            <i class="fa-solid fa-unlock mr-1"></i> Xác Nhận
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -2375,7 +2384,7 @@
     const DEFAULT_DATA = {
       config: {
         shopPhone: '0901 234 567',
-        adminEmails: ['truong.nguyencong207@gmail.com', 'im.nct207@gmail.com'],
+        adminEmails: ['truong.nguyencong207@gmail.com'],
         googleClientId: GOOGLE_OAUTH_CLIENT_ID || '',
         socials: {
           facebook: 'https://facebook.com/nctprintingshop',
@@ -2655,6 +2664,7 @@
     let db = loadDatabase();
     let currentUser = loadUserSession();
     let isAdminLoggedIn = false;
+    let isAdminLevel2Unlocked = false;
     let currentShopSource = 'all';
     let currentShopCategory = 'Tất cả';
     let currentQuoteMode = 'stl';
@@ -2697,11 +2707,53 @@
       }
     }
 
+    const IDB_NAME = 'NCT3DShop_LocalDB';
+    const IDB_STORE = 'kv';
+
+    function openLocalIdb() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('No IndexedDB'));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+            req.result.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbSaveDb(dataObj) {
+      try {
+        const idb = await openLocalIdb();
+        const tx = idb.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(dataObj, STORAGE_KEY);
+      } catch (err) {}
+    }
+
+    async function idbLoadDb() {
+      try {
+        const idb = await openLocalIdb();
+        return await new Promise((resolve) => {
+          const tx = idb.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (err) {
+        return null;
+      }
+    }
+
     function saveDatabase(skipCloudSync = false) {
+      // Lưu vào IndexedDB (dung lượng hàng trăm MB, không bị giới hạn 5MB như localStorage)
+      idbSaveDb(db);
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
       } catch (err) {
-        showToast('Bộ nhớ trình duyệt đầy, vui lòng chọn file ảnh/logo dung lượng nhỏ hơn.', 'error');
+        // Nếu localStorage đầy do ảnh cũ, âm thầm bỏ qua vì đã có IndexedDB & Google Drive Cloud lo lưu trữ
+        console.info('localStorage full; using IndexedDB + Google Drive Cloud.');
       }
       if (!skipCloudSync && isAdminLoggedIn && getCloudUrl()) {
         scheduleAdminCloudPush();
@@ -2749,7 +2801,7 @@
       if (!parsed || typeof parsed !== 'object') return db;
       if (!parsed.config) parsed.config = JSON.parse(JSON.stringify(DEFAULT_DATA.config));
       if (!parsed.config.shopPhone) parsed.config.shopPhone = DEFAULT_DATA.config.shopPhone;
-      parsed.config.adminEmails = ['truong.nguyencong207@gmail.com', 'im.nct207@gmail.com'];
+      parsed.config.adminEmails = ['truong.nguyencong207@gmail.com'];
       if (typeof parsed.config.googleClientId !== 'string') parsed.config.googleClientId = '';
       if (!parsed.config.socials) parsed.config.socials = JSON.parse(JSON.stringify(DEFAULT_DATA.config.socials));
       if (!parsed.config.promo) parsed.config.promo = JSON.parse(JSON.stringify(DEFAULT_DATA.config.promo));
@@ -2796,7 +2848,7 @@
       } catch (err) {}
     }
 
-    const STRICT_ADMIN_EMAILS = ['truong.nguyencong207@gmail.com', 'im.nct207@gmail.com'];
+    const STRICT_ADMIN_EMAILS = ['truong.nguyencong207@gmail.com'];
 
     function isAdminEmail(email) {
       if (!email) return false;
@@ -2805,36 +2857,40 @@
     }
 
     function syncAuthAndAdminVisibility() {
-      const hasAdminRole = Boolean(currentUser && isAdminEmail(currentUser.email));
-      isAdminLoggedIn = hasAdminRole;
+      const hasAdminEmail = Boolean(currentUser && isAdminEmail(currentUser.email));
+      if (!hasAdminEmail) isAdminLevel2Unlocked = false;
+      isAdminLoggedIn = hasAdminEmail && isAdminLevel2Unlocked;
 
       const navAdmin = document.getElementById('nav-admin');
       const mnavAdmin = document.getElementById('mnav-admin');
       const cloudBadge = document.getElementById('cloud-sync-badge');
       if (navAdmin) {
-        navAdmin.classList.toggle('hidden', !hasAdminRole);
-        navAdmin.classList.toggle('flex', hasAdminRole);
+        navAdmin.classList.toggle('hidden', !hasAdminEmail);
+        navAdmin.classList.toggle('flex', hasAdminEmail);
       }
       if (mnavAdmin) {
-        mnavAdmin.classList.toggle('hidden', !hasAdminRole);
-        mnavAdmin.classList.toggle('flex', hasAdminRole);
+        mnavAdmin.classList.toggle('hidden', !hasAdminEmail);
+        mnavAdmin.classList.toggle('flex', hasAdminEmail);
       }
       if (cloudBadge) {
-        cloudBadge.classList.toggle('hidden', !hasAdminRole);
-        cloudBadge.classList.toggle('flex', hasAdminRole);
+        cloudBadge.classList.toggle('hidden', !hasAdminEmail);
+        cloudBadge.classList.toggle('flex', hasAdminEmail);
       }
 
       // If currently on admin tab but user is not admin, kick back to shop
       const adminTabEl = document.getElementById('tab-admin');
-      if (!hasAdminRole && adminTabEl && !adminTabEl.classList.contains('hidden')) {
+      if (!hasAdminEmail && adminTabEl && !adminTabEl.classList.contains('hidden')) {
         switchTab('shop');
       }
 
-      if (hasAdminRole) {
-        const loginBox = document.getElementById('admin-login-box');
-        const dashBox = document.getElementById('admin-dashboard');
+      const loginBox = document.getElementById('admin-login-box');
+      const dashBox = document.getElementById('admin-dashboard');
+      if (hasAdminEmail && isAdminLevel2Unlocked) {
         if (loginBox) loginBox.classList.add('hidden');
         if (dashBox) dashBox.classList.remove('hidden');
+      } else {
+        if (loginBox) loginBox.classList.remove('hidden');
+        if (dashBox) dashBox.classList.add('hidden');
       }
 
       renderHeaderAuthArea();
@@ -2954,36 +3010,6 @@
       }
     }
 
-    function toggleAdminPassLoginPanel() {
-      const form = document.getElementById('admin-pass-login-form');
-      if (form) form.classList.toggle('hidden');
-    }
-
-    function handleAdminPasswordLogin(e) {
-      e.preventDefault();
-      const email = (document.getElementById('glogin-admin-email')?.value || '').trim().toLowerCase();
-      const pass = (document.getElementById('glogin-admin-pass')?.value || '').trim();
-      const expectedPass = String((db.config && db.config.adminPass) || '123456');
-
-      if (!isAdminEmail(email)) {
-        showToast('Email này không nằm trong danh sách tài khoản Quản Trị (Admin)!', 'error');
-        return;
-      }
-      if (!pass || pass !== expectedPass) {
-        showToast('Sai mật khẩu Quản Trị! Vui lòng kiểm tra lại.', 'error');
-        return;
-      }
-
-      document.getElementById('glogin-admin-pass').value = '';
-      const form = document.getElementById('admin-pass-login-form');
-      if (form) form.classList.add('hidden');
-      completeGoogleLogin({
-        email,
-        name: 'NCT Admin',
-        picture: ''
-      });
-    }
-
     /* =========================================================================
        1D. KIỂM TRA SĐT (10 SỐ BẮT ĐẦU BẰNG 0) & NGÀY/THÁNG/NĂM SINH (2-2-4)
     ========================================================================= */
@@ -3096,6 +3122,7 @@
     }
 
     function completeGoogleLogin(userObj) {
+      isAdminLevel2Unlocked = false;
       saveUserSession(userObj);
       syncAuthAndAdminVisibility();
       closeGoogleLoginModal();
@@ -3107,14 +3134,16 @@
       if (qName && !qName.value.trim()) qName.value = userObj.name;
 
       if (isAdminEmail(userObj.email)) {
-        showToast(`Chào mừng Admin ${userObj.name}! Đã mở quyền Quản Trị.`, 'success');
+        showToast(`Đã xác thực Google Admin (${userObj.email})! Vui lòng nhập Mật khẩu cấp 2 để vào Quản Trị.`, 'info');
         switchTab('admin');
+        setTimeout(() => document.getElementById('admin-pass-input')?.focus(), 100);
       } else {
         showToast(`Đã đăng nhập Google: ${userObj.name} (${userObj.email})`, 'success');
       }
     }
 
     function logoutGoogleUser() {
+      isAdminLevel2Unlocked = false;
       saveUserSession(null);
       syncAuthAndAdminVisibility();
       showToast('Đã đăng xuất tài khoản Google.', 'info');
@@ -3203,8 +3232,14 @@
         });
         const json = await res.json();
         if (json && json.status === 'ok') {
-          setSyncStatus('online', 'Cloud Đã Lưu');
-          if (!silent) showToast('Đã đẩy toàn bộ dữ liệu lên Google Sheets thành công!', 'success');
+          if (json.data) {
+            db = normalizeDbSchema(json.data);
+            saveDatabase(true);
+            renderShop();
+            if (isAdminLoggedIn) renderAdminProductsTable();
+          }
+          setSyncStatus('online', 'Drive Cloud Đã Lưu');
+          if (!silent) showToast('Đã lưu toàn bộ dữ liệu & ảnh lên Google Drive thành công!', 'success');
           return true;
         } else {
           setSyncStatus('error', 'Lỗi lưu Cloud');
@@ -3244,16 +3279,20 @@
     }
 
     const GAS_SCRIPT_TEMPLATE = `// =========================================================================
-// NCT 3D SHOP — GOOGLE APPS SCRIPT CLOUD SYNC (2 CHIỀU)
-// Dán toàn bộ mã này vào: Google Sheets > Tiện ích mở rộng > Apps Script
-// Sau đó bấm: Triển khai (Deploy) > Tùy chọn triển khai mới > Ứng dụng web
+// NCT 3D SHOP — GOOGLE DRIVE & GOOGLE SHEETS CLOUD SYNC (2 CHIỀU)
+// Đăng nhập đúng tài khoản truong.nguyencong207@gmail.com
+// Mở Google Sheets mới > Tiện ích mở rộng > Apps Script > Dán toàn bộ mã này
+// Bấm: Triển khai (Deploy) > Tùy chọn triển khai mới > Ứng dụng web
+// Thực thi dưới dạng: Tôi (truong.nguyencong207@gmail.com)
 // Quyền truy cập (Who has access): Bất kỳ ai (Anyone)
 // =========================================================================
 
 const SS = SpreadsheetApp.getActiveSpreadsheet();
 const STORE_SHEET = 'DB_Store';
 const LOG_SHEET = 'Orders_Log';
-const CHUNK_SIZE = 45000;
+const DRIVE_ROOT_FOLDER = 'NCT_3D_SHOP_Drive_Data';
+const DRIVE_IMAGES_FOLDER = 'NCT_3D_SHOP_Images';
+const DRIVE_DB_FILENAME = 'NCT_3D_SHOP_DB.json';
 
 function getOrCreateSheet(name) {
   let sh = SS.getSheetByName(name);
@@ -3261,7 +3300,87 @@ function getOrCreateSheet(name) {
   return sh;
 }
 
-function readDbFromSheet() {
+function getOrCreateFolder(parent, name) {
+  const it = parent ? parent.getFoldersByName(name) : DriveApp.getFoldersByName(name);
+  if (it.hasNext()) return it.next();
+  return parent ? parent.createFolder(name) : DriveApp.createFolder(name);
+}
+
+function getDriveRootFolder() {
+  return getOrCreateFolder(null, DRIVE_ROOT_FOLDER);
+}
+
+function getDriveImagesFolder() {
+  const root = getDriveRootFolder();
+  const imgFolder = getOrCreateFolder(root, DRIVE_IMAGES_FOLDER);
+  try {
+    imgFolder.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  } catch (e) {}
+  return imgFolder;
+}
+
+function saveBase64ImageToDrive(dataUrl, prefixName) {
+  if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) {
+    return dataUrl;
+  }
+  const match = dataUrl.match(/^data:(image\\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+  if (!match) return dataUrl;
+  const mime = match[1];
+  const ext = mime.includes('png') ? 'png' : (mime.includes('webp') ? 'webp' : 'jpg');
+  const bytes = Utilities.base64Decode(match[2]);
+  const safeName = (prefixName || 'nct_img').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 40) + '_' + Date.now() + '.' + ext;
+  const blob = Utilities.newBlob(bytes, mime, safeName);
+  const folder = getDriveImagesFolder();
+  const file = folder.createFile(blob);
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  return 'https://lh3.googleusercontent.com/d/' + file.getId();
+}
+
+function offloadHeavyImagesToDrive(dbObj) {
+  if (!dbObj || typeof dbObj !== 'object') return dbObj;
+  if (dbObj.config && typeof dbObj.config.customQrDataUrl === 'string' && dbObj.config.customQrDataUrl.startsWith('data:image/')) {
+    dbObj.config.customQrDataUrl = saveBase64ImageToDrive(dbObj.config.customQrDataUrl, 'admin_qr');
+  }
+  if (Array.isArray(dbObj.products)) {
+    dbObj.products.forEach(function(p) {
+      if (typeof p.img === 'string' && p.img.startsWith('data:image/')) {
+        p.img = saveBase64ImageToDrive(p.img, p.id || 'product');
+      }
+      if (Array.isArray(p.images)) {
+        p.images = p.images.map(function(src, idx) {
+          if (typeof src === 'string' && src.startsWith('data:image/')) {
+            return saveBase64ImageToDrive(src, (p.id || 'product') + '_' + idx);
+          }
+          return src;
+        });
+        if (p.images.length > 0 && (!p.img || p.img.startsWith('data:image/'))) {
+          p.img = p.images[0];
+        }
+      }
+    });
+  }
+  if (Array.isArray(dbObj.orders)) {
+    dbObj.orders.forEach(function(o) {
+      if (o.signature && typeof o.signature.logoDataUrl === 'string' && o.signature.logoDataUrl.startsWith('data:image/')) {
+        o.signature.logoDataUrl = saveBase64ImageToDrive(o.signature.logoDataUrl, (o.id || 'ord') + '_logo');
+      }
+      if (o.designProof && typeof o.designProof.imageUrl === 'string' && o.designProof.imageUrl.startsWith('data:image/')) {
+        o.designProof.imageUrl = saveBase64ImageToDrive(o.designProof.imageUrl, (o.id || 'ord') + '_proof');
+      }
+    });
+  }
+  return dbObj;
+}
+
+function readDbFromDriveOrSheet() {
+  try {
+    const root = getDriveRootFolder();
+    const files = root.getFilesByName(DRIVE_DB_FILENAME);
+    if (files.hasNext()) {
+      const content = files.next().getBlob().getDataAsString('UTF-8');
+      if (content) return JSON.parse(content);
+    }
+  } catch (e) {}
   const sh = SS.getSheetByName(STORE_SHEET);
   if (!sh || sh.getLastRow() === 0) return null;
   const values = sh.getRange(1, 1, sh.getLastRow(), 1).getValues();
@@ -3270,18 +3389,18 @@ function readDbFromSheet() {
   return JSON.parse(raw);
 }
 
-function writeDbToSheet(dbObj) {
-  const sh = getOrCreateSheet(STORE_SHEET);
+function writeDbToDriveAndSheet(dbObj) {
+  offloadHeavyImagesToDrive(dbObj);
+  const root = getDriveRootFolder();
   const str = JSON.stringify(dbObj);
-  const chunks = [];
-  for (let i = 0; i < str.length; i += CHUNK_SIZE) {
-    chunks.push([str.slice(i, i + CHUNK_SIZE)]);
-  }
-  sh.clearContents();
-  if (chunks.length > 0) {
-    sh.getRange(1, 1, chunks.length, 1).setValues(chunks);
+  const files = root.getFilesByName(DRIVE_DB_FILENAME);
+  if (files.hasNext()) {
+    files.next().setContent(str);
+  } else {
+    root.createFile(DRIVE_DB_FILENAME, str, MimeType.PLAIN_TEXT);
   }
   syncReadableOrdersLog(dbObj.orders || []);
+  return dbObj;
 }
 
 function syncReadableOrdersLog(orders) {
@@ -3313,7 +3432,7 @@ function jsonOut(obj) {
 
 function doGet(e) {
   try {
-    const db = readDbFromSheet();
+    const db = readDbFromDriveOrSheet();
     if (!db) return jsonOut({ status: 'empty' });
     return jsonOut({ status: 'ok', data: db });
   } catch (err) {
@@ -3323,29 +3442,43 @@ function doGet(e) {
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
-  lock.waitLock(15000);
+  lock.waitLock(20000);
   try {
     const payload = JSON.parse(e.postData.contents);
     const action = payload.action;
 
+    if (action === 'uploadImageToDrive') {
+      const existing = readDbFromDriveOrSheet();
+      if (existing && existing.config && existing.config.adminPass) {
+        if (String(payload.adminPass) !== String(existing.config.adminPass)) {
+          return jsonOut({ status: 'error', message: 'Sai mật khẩu Admin!' });
+        }
+      }
+      const url = saveBase64ImageToDrive(payload.dataUrl, payload.fileName || 'nct_photo');
+      return jsonOut({ status: 'ok', url: url });
+    }
+
     if (action === 'saveFullDb') {
-      const existing = readDbFromSheet();
+      const existing = readDbFromDriveOrSheet();
       if (existing && existing.config && existing.config.adminPass) {
         if (String(payload.adminPass) !== String(existing.config.adminPass)) {
           return jsonOut({ status: 'error', message: 'Sai mật khẩu Admin trên Cloud!' });
         }
       }
-      writeDbToSheet(payload.data);
-      return jsonOut({ status: 'ok' });
+      const saved = writeDbToDriveAndSheet(payload.data);
+      return jsonOut({ status: 'ok', data: saved });
     }
 
     if (action === 'createOrder') {
-      const db = readDbFromSheet();
+      const db = readDbFromDriveOrSheet();
       if (!db) return jsonOut({ status: 'error', message: 'Admin chưa khởi tạo dữ liệu Cloud.' });
       if (!Array.isArray(db.orders)) db.orders = [];
       if (!Array.isArray(db.customers)) db.customers = [];
 
       const order = payload.order;
+      if (order && order.signature && typeof order.signature.logoDataUrl === 'string' && order.signature.logoDataUrl.startsWith('data:image/')) {
+        order.signature.logoDataUrl = saveBase64ImageToDrive(order.signature.logoDataUrl, (order.id || 'ord') + '_logo');
+      }
       db.orders.unshift(order);
 
       const cleanPhone = String(order.phone || '').trim();
@@ -3359,18 +3492,18 @@ function doPost(e) {
           db.customers.unshift({ phone: cleanPhone, name: order.customerName, dob: order.dob || '', address: order.address || '' });
         }
       }
-      writeDbToSheet(db);
+      writeDbToDriveAndSheet(db);
       return jsonOut({ status: 'ok' });
     }
 
     if (action === 'customerDesignAction') {
-      const db = readDbFromSheet();
+      const db = readDbFromDriveOrSheet();
       if (!db || !Array.isArray(db.orders)) return jsonOut({ status: 'error', message: 'Không tìm thấy DB.' });
       const idx = db.orders.findIndex(o => o.id === payload.orderId);
       if (idx !== -1) {
         db.orders[idx].designProof = payload.designProof;
         if (payload.status) db.orders[idx].status = payload.status;
-        writeDbToSheet(db);
+        writeDbToDriveAndSheet(db);
       }
       return jsonOut({ status: 'ok' });
     }
@@ -3701,8 +3834,8 @@ function doPost(e) {
        3. ĐIỀU HƯỚNG TAB CHÍNH (MẶC ĐỊNH: TAB 1 - MẪU SẢN PHẨM)
     ========================================================================= */
     function switchTab(tabName) {
-      if (tabName === 'admin' && !isAdminLoggedIn) {
-        openGoogleLoginModal('Chỉ tài khoản Google Admin mới có quyền truy cập trang Quản Trị.');
+      if (tabName === 'admin' && !(currentUser && isAdminEmail(currentUser.email))) {
+        openGoogleLoginModal('Chỉ tài khoản Google Admin (truong.nguyencong207@gmail.com) mới có quyền truy cập trang Quản Trị.');
         return;
       }
 
@@ -5131,27 +5264,67 @@ function doPost(e) {
     function handleAdminLogin(e) {
       e.preventDefault();
       if (!currentUser || !isAdminEmail(currentUser.email)) {
-        openGoogleLoginModal('Chỉ tài khoản Google Admin mới được phép truy cập khu vực Quản Trị.');
+        openGoogleLoginModal('Chỉ tài khoản Google Admin (truong.nguyencong207@gmail.com) mới được phép truy cập khu vực Quản Trị.');
         return;
       }
       if (document.getElementById('admin-pass-input').value === String(db.config.adminPass)) {
+        isAdminLevel2Unlocked = true;
         isAdminLoggedIn = true;
         document.getElementById('admin-pass-input').value = '';
         document.getElementById('admin-login-box').classList.add('hidden');
         document.getElementById('admin-dashboard').classList.remove('hidden');
         switchAdminSubTab('orders');
         renderAdminDashboard();
-        showToast('Đăng nhập quản trị thành công!', 'success');
+        showToast('Xác thực mật khẩu cấp 2 thành công! Chào mừng Admin.', 'success');
       } else {
-        showToast('Mật khẩu quản trị không đúng!', 'error');
+        showToast('Sai mật khẩu cấp 2! Vui lòng kiểm tra lại.', 'error');
+      }
+    }
+
+    function openConfigLevel2Modal() {
+      const modal = document.getElementById('config-l2-modal');
+      const input = document.getElementById('config-l2-pass-input');
+      if (!modal || !input) return;
+      input.value = '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 80);
+    }
+
+    function closeConfigLevel2Modal() {
+      const modal = document.getElementById('config-l2-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleConfigLevel2Verify(e) {
+      e.preventDefault();
+      const input = document.getElementById('config-l2-pass-input');
+      const val = input ? input.value : '';
+      if (val === String(db.config.adminPass)) {
+        closeConfigLevel2Modal();
+        switchAdminSubTab('config', true);
+        showToast('Đã mở khóa Cấu Hình QR & Hệ Thống!', 'success');
+      } else {
+        showToast('Sai mật khẩu cấp 2! Không thể xem Cấu Hình QR & Hệ Thống.', 'error');
+        if (input) {
+          input.value = '';
+          input.focus();
+        }
       }
     }
 
     function adminLogout() {
+      isAdminLevel2Unlocked = false;
       logoutGoogleUser();
     }
 
-    function switchAdminSubTab(subName) {
+    function switchAdminSubTab(subName, bypassConfigGate = false) {
+      if (subName === 'config' && !bypassConfigGate) {
+        openConfigLevel2Modal();
+        return;
+      }
       document.querySelectorAll('.admin-sub-section').forEach(s => s.classList.add('hidden'));
       document.getElementById(`admin-sub-${subName}`).classList.remove('hidden');
       document.querySelectorAll('.asub-btn').forEach(btn => {
@@ -5899,16 +6072,51 @@ function doPost(e) {
         </div>`).join('');
     }
 
+    async function uploadImageDataUrlToDrive(dataUrl, fileName = 'nct-image.jpg') {
+      const url = getCloudUrl();
+      if (!url || !dataUrl || !dataUrl.startsWith('data:image/')) return dataUrl;
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'uploadImageToDrive',
+            adminPass: db.config.adminPass,
+            fileName,
+            dataUrl
+          })
+        });
+        const json = await res.json();
+        if (json && json.status === 'ok' && json.url) {
+          return json.url;
+        }
+      } catch (err) {
+        console.warn('Drive image upload fallback to local dataUrl:', err);
+      }
+      return dataUrl;
+    }
+
     async function handleProductImageFiles(e) {
       const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
       if (files.length === 0) return;
+      const hasCloud = Boolean(getCloudUrl());
+      if (hasCloud) showToast(`Đang tải ${files.length} ảnh lên Google Drive...`, 'info');
+
+      let uploadedDriveCount = 0;
       for (const file of files) {
-        const dataUrl = await compressImageFileToDataUrl(file, 900, 0.82);
-        adminProductImages.push(dataUrl);
+        const dataUrl = await compressImageFileToDataUrl(file, 760, 0.72);
+        const finalUrl = hasCloud ? await uploadImageDataUrlToDrive(dataUrl, file.name) : dataUrl;
+        if (finalUrl !== dataUrl) uploadedDriveCount++;
+        adminProductImages.push(finalUrl);
       }
       e.target.value = '';
       renderAdminProductImagesGallery();
-      showToast(`Đã thêm ${files.length} hình ảnh thực tế!`, 'success');
+      showToast(
+        uploadedDriveCount > 0
+          ? `Đã tải ${uploadedDriveCount}/${files.length} ảnh trực tiếp lên Google Drive!`
+          : `Đã thêm ${files.length} hình ảnh thực tế!`,
+        'success'
+      );
     }
 
     function addProductImageUrl() {
@@ -6896,8 +7104,12 @@ function doPost(e) {
     /* =========================================================================
        9. KHỞI TẠO ỨNG DỤNG (MẶC ĐỊNH MỞ TAB 1: MẪU SẢN PHẨM)
     ========================================================================= */
-    window.onload = function () {
+    window.onload = async function () {
       initTheme();
+      const cachedIdb = await idbLoadDb();
+      if (cachedIdb && typeof cachedIdb === 'object') {
+        db = normalizeDbSchema(cachedIdb);
+      }
       ensureDemoDesignProofs();
       saveDatabase(true);
       syncAuthAndAdminVisibility();
@@ -6910,7 +7122,7 @@ function doPost(e) {
       setQuoteMode('stl');
       loadSampleModel('largeCube');
       switchTab('shop'); // MẶC ĐỊNH MỞ MẪU SẢN PHẨM TRƯỚC
-      fetchDbFromCloud(false); // TỰ ĐỘNG TẢI DỮ LIỆU MỚI NHẤT TỪ GOOGLE SHEETS
+      fetchDbFromCloud(false); // TỰ ĐỘNG TẢI DỮ LIỆU MỚI NHẤT TỪ GOOGLE DRIVE CLOUD
     };
   </script>
 </body>
