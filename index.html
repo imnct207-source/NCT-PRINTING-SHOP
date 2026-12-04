@@ -919,8 +919,8 @@
                 <input id="q-name" type="text" required placeholder="Nguyễn Văn A" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-cyan-500 outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-400 mb-1">Số điện thoại *</label>
-                <input id="q-phone" type="tel" required placeholder="0901234567" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-cyan-500 outline-none" />
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Số điện thoại * <span class="text-[10px] text-slate-500">(10 số, bắt đầu bằng 0)</span></label>
+                <input id="q-phone" type="tel" required maxlength="10" inputmode="numeric" pattern="^0[0-9]{9}$" oninput="sanitizePhoneInput(this)" placeholder="0901234567" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-cyan-500 outline-none" />
               </div>
             </div>
             <div>
@@ -930,8 +930,19 @@
                   🎂 Sinh nhật tháng này - Giảm 20%!
                 </span>
               </div>
-              <input id="q-dob" type="date" onchange="updateQuoteCalculation()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:ring-2 focus:ring-pink-500 outline-none" />
-              <p class="text-[11px] text-slate-500 mt-1"><i class="fa-solid fa-gift text-pink-400 mr-1"></i>Nhập ngày sinh trong tháng hiện tại để nhận ngay giảm 20%.</p>
+              <input id="q-dob" type="hidden" value="" />
+              <div class="grid grid-cols-12 gap-2">
+                <div class="col-span-4">
+                  <input id="q-dob-day" type="text" inputmode="numeric" maxlength="2" placeholder="Ngày (DD)" oninput="handleDobPartInput('q', 'day', 'q-dob-month')" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white text-center placeholder-slate-500 focus:ring-2 focus:ring-pink-500 outline-none" />
+                </div>
+                <div class="col-span-4">
+                  <input id="q-dob-month" type="text" inputmode="numeric" maxlength="2" placeholder="Tháng (MM)" oninput="handleDobPartInput('q', 'month', 'q-dob-year')" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white text-center placeholder-slate-500 focus:ring-2 focus:ring-pink-500 outline-none" />
+                </div>
+                <div class="col-span-4">
+                  <input id="q-dob-year" type="text" inputmode="numeric" minlength="4" maxlength="4" pattern="[0-9]{4}" title="Năm sinh bắt buộc đủ 4 chữ số (VD: 1998)" placeholder="Năm (YYYY)" oninput="handleDobPartInput('q', 'year', null)" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white text-center placeholder-slate-500 focus:ring-2 focus:ring-pink-500 outline-none" />
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1"><i class="fa-solid fa-gift text-pink-400 mr-1"></i>Nhập đủ Ngày (2 số), Tháng (2 số) &amp; Năm sinh bắt buộc 4 số để nhận ưu đãi sinh nhật -20%.</p>
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-400 mb-1">Địa chỉ nhận hàng *</label>
@@ -1989,8 +2000,8 @@
             <input id="mp-name" type="text" required placeholder="Nguyễn Văn A" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:ring-2 focus:ring-cyan-500" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1">Số điện thoại *</label>
-            <input id="mp-phone" type="tel" required placeholder="0901234567" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:ring-2 focus:ring-cyan-500" />
+            <label class="block text-xs font-bold text-slate-400 mb-1">Số điện thoại * <span class="text-[10px] font-normal text-slate-500">(10 số, bắt đầu bằng 0)</span></label>
+            <input id="mp-phone" type="tel" required maxlength="10" inputmode="numeric" pattern="^0[0-9]{9}$" oninput="sanitizePhoneInput(this)" placeholder="0901234567" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:ring-2 focus:ring-cyan-500" />
           </div>
         </div>
         <div>
@@ -2000,8 +2011,19 @@
               🎂 Chúc mừng sinh nhật! Giảm ngay 20%
             </span>
           </div>
-          <input id="mp-dob" type="date" onchange="updateProductModalPricing()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:ring-2 focus:ring-pink-500" />
-          <p class="text-[11px] text-slate-500 mt-1"><i class="fa-solid fa-gift text-pink-400 mr-1"></i>Nhập ngày sinh trong tháng hiện tại để nhận ngay giảm 20%.</p>
+          <input id="mp-dob" type="hidden" value="" />
+          <div class="grid grid-cols-12 gap-2">
+            <div class="col-span-4">
+              <input id="mp-dob-day" type="text" inputmode="numeric" maxlength="2" placeholder="Ngày (DD)" oninput="handleDobPartInput('mp', 'day', 'mp-dob-month')" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white text-center outline-none focus:ring-2 focus:ring-pink-500" />
+            </div>
+            <div class="col-span-4">
+              <input id="mp-dob-month" type="text" inputmode="numeric" maxlength="2" placeholder="Tháng (MM)" oninput="handleDobPartInput('mp', 'month', 'mp-dob-year')" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white text-center outline-none focus:ring-2 focus:ring-pink-500" />
+            </div>
+            <div class="col-span-4">
+              <input id="mp-dob-year" type="text" inputmode="numeric" minlength="4" maxlength="4" pattern="[0-9]{4}" title="Năm sinh bắt buộc đủ 4 chữ số (VD: 1998)" placeholder="Năm (YYYY)" oninput="handleDobPartInput('mp', 'year', null)" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white text-center outline-none focus:ring-2 focus:ring-pink-500" />
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1"><i class="fa-solid fa-gift text-pink-400 mr-1"></i>Nhập đủ Ngày (2 số), Tháng (2 số) &amp; Năm sinh bắt buộc 4 số để nhận ưu đãi sinh nhật -20%.</p>
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-400 mb-1">Địa chỉ giao hàng *</label>
@@ -2261,25 +2283,41 @@
         Đăng nhập bằng tài khoản Google để đặt in sản phẩm, lưu lịch sử đơn hàng và nhận thông báo duyệt thiết kế.
       </p>
 
-      <!-- Official Google Sign-In Button Container (Shown when Google Client ID is set) -->
-      <div id="gsi-official-wrapper" class="hidden flex flex-col items-center justify-center py-2">
+      <!-- Official Google Sign-In Button Container (Xác thực thật qua Google OAuth) -->
+      <div id="gsi-official-wrapper" class="hidden flex flex-col items-center justify-center py-2 space-y-2">
         <div id="gsi-button-target"></div>
+        <p class="text-[11px] text-slate-400 text-center">Xác thực trực tiếp bằng tài khoản Gmail &amp; mật khẩu Google của bạn.</p>
       </div>
 
-      <!-- Quick Google Account Sign-In Form -->
-      <form onsubmit="handleQuickGoogleLogin(event)" class="space-y-3">
-        <div>
-          <label class="block text-xs font-bold text-slate-400 mb-1">Địa chỉ Gmail của bạn *</label>
-          <input id="glogin-email" type="email" required placeholder="tenban@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-cyan-500 outline-none" />
+      <!-- Notice shown when Google OAuth Client ID is not configured yet -->
+      <div id="gsi-missing-notice" class="hidden bg-amber-500/10 border border-amber-500/35 rounded-2xl p-4 space-y-2.5 text-xs">
+        <div class="font-extrabold text-amber-300 flex items-center gap-2">
+          <i class="fa-solid fa-triangle-exclamation"></i> Chưa gắn Google OAuth Client ID
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-400 mb-1">Tên hiển thị *</label>
-          <input id="glogin-name" type="text" required placeholder="Nguyễn Văn A" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-cyan-500 outline-none" />
-        </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-black text-sm shadow-lg transition flex items-center justify-center gap-2.5">
-          <i class="fa-brands fa-google text-rose-500"></i> Tiếp Tục Với Tài Khoản Google
+        <p class="text-slate-300 leading-relaxed">
+          Để khách hàng và Admin đăng nhập bằng <strong>tài khoản Google / Gmail thật (có xác thực mật khẩu Google)</strong>, Chủ Shop cần dán <strong>Google Client ID</strong> trong mục <em>Quản Trị → Cấu Hình QR &amp; Hệ Thống</em> (hoặc biến <code class="text-cyan-300 font-mono">GOOGLE_OAUTH_CLIENT_ID</code> trong file code).
+        </p>
+      </div>
+
+      <!-- Password-Protected Admin Setup Login (CHỈ dành cho 2 Gmail Admin + bắt buộc đúng Mật khẩu Admin) -->
+      <div class="pt-2 border-t border-slate-800 space-y-3">
+        <button type="button" onclick="toggleAdminPassLoginPanel()" class="w-full text-center text-[11px] font-bold text-slate-400 hover:text-orange-400 transition">
+          <i class="fa-solid fa-key mr-1"></i> Chủ Shop đăng nhập bằng Email Admin &amp; Mật khẩu
         </button>
-      </form>
+        <form id="admin-pass-login-form" onsubmit="handleAdminPasswordLogin(event)" class="hidden space-y-3 bg-slate-950/90 border border-orange-500/30 rounded-2xl p-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-400 mb-1">Gmail Quản Trị *</label>
+            <input id="glogin-admin-email" type="email" required placeholder="truong.nguyencong207@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-orange-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-400 mb-1">Mật khẩu Quản Trị *</label>
+            <input id="glogin-admin-pass" type="password" required placeholder="Nhập mật khẩu Admin..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-orange-500 outline-none" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-shield-halved"></i> Xác Thực Đăng Nhập Admin
+          </button>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -2320,6 +2358,7 @@
        >>> Đã gắn sẵn URL Web App Google Apps Script của NCT 3D SHOP!
     ========================================================================= */
     const CLOUD_SYNC_URL = 'https://script.google.com/macros/s/AKfycbz6K5YKUjYcywcRWdJqbfOyCF_hTDcnuVvnFxIXLX_juF6unFnKyNwRSZ_W1mF94WtPpg/exec';
+    const GOOGLE_OAUTH_CLIENT_ID = '150082449813-uo8tb7f14a2nja6koclvaocq9h2ve282.apps.googleusercontent.com';
 
     /* =========================================================================
        1. CƠ SỞ DỮ LIỆU MẪU & LOCALSTORAGE
@@ -2337,7 +2376,7 @@
       config: {
         shopPhone: '0901 234 567',
         adminEmails: ['truong.nguyencong207@gmail.com', 'im.nct207@gmail.com'],
-        googleClientId: '',
+        googleClientId: GOOGLE_OAUTH_CLIENT_ID || '',
         socials: {
           facebook: 'https://facebook.com/nctprintingshop',
           instagram: 'https://instagram.com/nctprintingshop',
@@ -2851,12 +2890,22 @@
     }
 
     function initOfficialGoogleButton() {
-      const clientId = (db.config && db.config.googleClientId) ? db.config.googleClientId.trim() : '';
+      const hardClientId = (typeof GOOGLE_OAUTH_CLIENT_ID === 'string') ? GOOGLE_OAUTH_CLIENT_ID.trim() : '';
+      const clientId = hardClientId || ((db.config && db.config.googleClientId) ? db.config.googleClientId.trim() : '');
       const wrapper = document.getElementById('gsi-official-wrapper');
       const target = document.getElementById('gsi-button-target');
+      const missingNotice = document.getElementById('gsi-missing-notice');
       if (!wrapper || !target) return;
 
-      if (clientId && window.google && google.accounts && google.accounts.id) {
+      if (!clientId) {
+        wrapper.classList.add('hidden');
+        if (missingNotice) missingNotice.classList.remove('hidden');
+        return;
+      }
+
+      if (missingNotice) missingNotice.classList.add('hidden');
+
+      if (window.google && google.accounts && google.accounts.id) {
         wrapper.classList.remove('hidden');
         target.innerHTML = '';
         google.accounts.id.initialize({
@@ -2867,10 +2916,15 @@
           theme: 'outline',
           size: 'large',
           width: 320,
-          text: 'continue_with'
+          text: 'signin_with',
+          locale: 'vi'
         });
       } else {
-        wrapper.classList.add('hidden');
+        wrapper.classList.remove('hidden');
+        target.innerHTML = `<div class="text-xs text-slate-400 py-2"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Đang tải nút đăng nhập Google...</div>`;
+        setTimeout(() => {
+          if (window.google && google.accounts && google.accounts.id) initOfficialGoogleButton();
+        }, 1200);
       }
     }
 
@@ -2886,6 +2940,10 @@
     function handleGoogleCredentialResponse(response) {
       try {
         const data = parseJwtPayload(response.credential);
+        if (!data || !data.email || data.email_verified === false) {
+          showToast('Tài khoản Google chưa xác minh email!', 'error');
+          return;
+        }
         completeGoogleLogin({
           email: data.email,
           name: data.name || data.email.split('@')[0],
@@ -2896,16 +2954,145 @@
       }
     }
 
-    function handleQuickGoogleLogin(e) {
-      e.preventDefault();
-      const email = document.getElementById('glogin-email').value.trim();
-      const name = document.getElementById('glogin-name').value.trim();
-      if (!email || !name) return;
-      completeGoogleLogin({ email, name, picture: '' });
+    function toggleAdminPassLoginPanel() {
+      const form = document.getElementById('admin-pass-login-form');
+      if (form) form.classList.toggle('hidden');
     }
 
-    function quickDemoGoogleAccount(email, name) {
-      completeGoogleLogin({ email, name, picture: '' });
+    function handleAdminPasswordLogin(e) {
+      e.preventDefault();
+      const email = (document.getElementById('glogin-admin-email')?.value || '').trim().toLowerCase();
+      const pass = (document.getElementById('glogin-admin-pass')?.value || '').trim();
+      const expectedPass = String((db.config && db.config.adminPass) || '123456');
+
+      if (!isAdminEmail(email)) {
+        showToast('Email này không nằm trong danh sách tài khoản Quản Trị (Admin)!', 'error');
+        return;
+      }
+      if (!pass || pass !== expectedPass) {
+        showToast('Sai mật khẩu Quản Trị! Vui lòng kiểm tra lại.', 'error');
+        return;
+      }
+
+      document.getElementById('glogin-admin-pass').value = '';
+      const form = document.getElementById('admin-pass-login-form');
+      if (form) form.classList.add('hidden');
+      completeGoogleLogin({
+        email,
+        name: 'NCT Admin',
+        picture: ''
+      });
+    }
+
+    /* =========================================================================
+       1D. KIỂM TRA SĐT (10 SỐ BẮT ĐẦU BẰNG 0) & NGÀY/THÁNG/NĂM SINH (2-2-4)
+    ========================================================================= */
+    function sanitizePhoneInput(el) {
+      if (!el) return;
+      el.value = String(el.value || '').replace(/\D/g, '').slice(0, 10);
+    }
+
+    function validateVNPhone(phone) {
+      return /^0\d{9}$/.test(String(phone || '').trim());
+    }
+
+    function clearDobFields(prefix) {
+      ['day', 'month', 'year'].forEach(part => {
+        const el = document.getElementById(`${prefix}-dob-${part}`);
+        if (el) el.value = '';
+      });
+      const hidden = document.getElementById(`${prefix}-dob`);
+      if (hidden) hidden.value = '';
+    }
+
+    function isValidCalendarDate(day, month, year) {
+      const nowYear = new Date().getFullYear();
+      if (year < 1900 || year > nowYear) return false;
+      if (month < 1 || month > 12) return false;
+      if (day < 1 || day > 31) return false;
+      const d = new Date(year, month - 1, day);
+      return d.getFullYear() === year && (d.getMonth() + 1) === month && d.getDate() === day;
+    }
+
+    function handleDobPartInput(prefix, part, nextId) {
+      const dayEl = document.getElementById(`${prefix}-dob-day`);
+      const monthEl = document.getElementById(`${prefix}-dob-month`);
+      const yearEl = document.getElementById(`${prefix}-dob-year`);
+      const hiddenEl = document.getElementById(`${prefix}-dob`);
+      if (!dayEl || !monthEl || !yearEl || !hiddenEl) return;
+
+      const maxLen = part === 'year' ? 4 : 2;
+      const curEl = part === 'day' ? dayEl : (part === 'month' ? monthEl : yearEl);
+      curEl.value = String(curEl.value || '').replace(/\D/g, '').slice(0, maxLen);
+
+      // Chỉ tự động nhảy sang ô tiếp theo khi đã nhập ĐỦ 2 chữ số (Ngày hoặc Tháng)
+      if (nextId && curEl.value.length === maxLen) {
+        const nextEl = document.getElementById(nextId);
+        if (nextEl) nextEl.focus();
+      }
+
+      const dStr = dayEl.value.trim();
+      const mStr = monthEl.value.trim();
+      const yStr = yearEl.value.trim();
+
+      if (dStr.length >= 1 && mStr.length >= 1 && yStr.length === 4) {
+        const dNum = parseInt(dStr, 10);
+        const mNum = parseInt(mStr, 10);
+        const yNum = parseInt(yStr, 10);
+        if (isValidCalendarDate(dNum, mNum, yNum)) {
+          hiddenEl.value = `${yStr}-${String(mNum).padStart(2, '0')}-${String(dNum).padStart(2, '0')}`;
+        } else {
+          hiddenEl.value = '';
+        }
+      } else {
+        hiddenEl.value = '';
+      }
+
+      if (prefix === 'mp') updateProductModalPricing();
+      else if (prefix === 'q') updateQuoteCalculation();
+    }
+
+    function validateDobFields(prefix) {
+      const dayEl = document.getElementById(`${prefix}-dob-day`);
+      const monthEl = document.getElementById(`${prefix}-dob-month`);
+      const yearEl = document.getElementById(`${prefix}-dob-year`);
+      const hiddenEl = document.getElementById(`${prefix}-dob`);
+      if (!dayEl || !monthEl || !yearEl || !hiddenEl) return { ok: true, value: '' };
+
+      const dStr = dayEl.value.trim();
+      const mStr = monthEl.value.trim();
+      const yStr = yearEl.value.trim();
+
+      // Nếu cả 3 ô đều để trống -> không áp dụng sinh nhật, vẫn hợp lệ
+      if (!dStr && !mStr && !yStr) {
+        hiddenEl.value = '';
+        return { ok: true, value: '' };
+      }
+
+      if (!dStr) {
+        dayEl.focus();
+        return { ok: false, error: 'Vui lòng nhập đầy đủ NGÀY sinh (1–31)!' };
+      }
+      if (!mStr) {
+        monthEl.focus();
+        return { ok: false, error: 'Vui lòng nhập đầy đủ THÁNG sinh (1–12)!' };
+      }
+      if (yStr.length !== 4) {
+        yearEl.focus();
+        return { ok: false, error: 'NĂM sinh bắt buộc phải nhập đủ 4 chữ số (VD: 1998)!' };
+      }
+
+      const dNum = parseInt(dStr, 10);
+      const mNum = parseInt(mStr, 10);
+      const yNum = parseInt(yStr, 10);
+      if (!isValidCalendarDate(dNum, mNum, yNum)) {
+        dayEl.focus();
+        return { ok: false, error: 'Ngày tháng năm sinh không hợp lệ! Vui lòng kiểm tra lại.' };
+      }
+
+      const iso = `${yStr}-${String(mNum).padStart(2, '0')}-${String(dNum).padStart(2, '0')}`;
+      hiddenEl.value = iso;
+      return { ok: true, value: iso };
     }
 
     function completeGoogleLogin(userObj) {
@@ -3840,7 +4027,7 @@ function doPost(e) {
       // Reset Signature & DOB state, prefill Google Name
       document.querySelector('input[name="m-sig-type"][value="none"]').checked = true;
       document.getElementById('m-sig-text-input').value = '';
-      document.getElementById('mp-dob').value = '';
+      clearDobFields('mp');
       if (currentUser && currentUser.name) document.getElementById('mp-name').value = currentUser.name;
       clearLogoUpload('modal');
 
@@ -4062,7 +4249,23 @@ function doPost(e) {
         return;
       }
 
-      const dob = document.getElementById('mp-dob').value;
+      const custName = document.getElementById('mp-name').value.trim();
+      const custPhone = document.getElementById('mp-phone').value.trim();
+      const custAddress = document.getElementById('mp-address').value.trim();
+
+      if (!validateVNPhone(custPhone)) {
+        showToast('Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng số 0!', 'error');
+        document.getElementById('mp-phone').focus();
+        return;
+      }
+
+      const dobCheck = validateDobFields('mp');
+      if (!dobCheck.ok) {
+        showToast(dobCheck.error, 'error');
+        return;
+      }
+
+      const dob = dobCheck.value;
       const isBday = isBirthdayMonth(dob);
       const pricing = getProductEffectivePrice(selectedProductForModal);
       const baseSub = pricing.finalPrice * qty;
@@ -4073,10 +4276,6 @@ function doPost(e) {
       const orderCode = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
       const prefix = selectedProductForModal.source === 'shop' ? '⭐ Shop' : '🔗 MakerWorld';
       const promoTag = pricing.isDiscounted ? ` [CTKM -${pricing.discountPercent}%]` : '';
-
-      const custName = document.getElementById('mp-name').value.trim();
-      const custPhone = document.getElementById('mp-phone').value.trim();
-      const custAddress = document.getElementById('mp-address').value.trim();
 
       const newOrder = {
         id: orderCode,
@@ -4618,13 +4817,25 @@ function doPost(e) {
       const custPhone = document.getElementById('q-phone').value.trim();
       const custAddress = document.getElementById('q-address').value.trim();
 
+      if (!validateVNPhone(custPhone)) {
+        showToast('Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng số 0!', 'error');
+        document.getElementById('q-phone').focus();
+        return;
+      }
+
+      const dobCheck = validateDobFields('q');
+      if (!dobCheck.ok) {
+        showToast(dobCheck.error, 'error');
+        return;
+      }
+
       const newOrder = {
         id: orderCode,
         date: getCurrentDateTimeStr(),
         customerName: custName,
         customerEmail: currentUser.email,
         phone: custPhone,
-        dob: q.dob,
+        dob: dobCheck.value,
         address: custAddress,
         detail: detailStr,
         link3d: link3d,
@@ -4656,11 +4867,12 @@ function doPost(e) {
       };
 
       db.orders.unshift(newOrder);
-      upsertCustomerProfile(custName, custPhone, q.dob, custAddress);
+      upsertCustomerProfile(custName, custPhone, dobCheck.value, custAddress);
       saveDatabase(true);
       syncOrderToGoogleSheet(newOrder);
 
       document.getElementById('quote-order-form').reset();
+      clearDobFields('q');
       document.querySelector('input[name="q-sig-type"][value="none"]').checked = true;
       document.getElementById('q-sig-text-input').value = '';
       clearLogoUpload('quote');
