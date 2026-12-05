@@ -891,6 +891,10 @@
                 <span id="calc-ship-label">Phí giao hàng (Ship):</span>
                 <span id="calc-ship-fee" class="font-bold text-cyan-300">25.000 đ</span>
               </div>
+              <div id="calc-promo-row" class="hidden justify-between text-rose-400 font-bold bg-rose-500/10 border border-rose-500/30 px-2.5 py-1.5 rounded-lg">
+                <span><i class="fa-solid fa-tags mr-1"></i><span id="calc-promo-label">Khuyến mãi CTKM:</span></span>
+                <span id="calc-promo-discount">-0 đ</span>
+              </div>
               <div id="calc-bday-row" class="hidden justify-between text-pink-400 font-bold bg-pink-500/10 border border-pink-500/30 px-2.5 py-1.5 rounded-lg">
                 <span><i class="fa-solid fa-cake-candles mr-1"></i>Ưu đãi Sinh nhật (-20%):</span>
                 <span id="calc-bday-discount">-0 đ</span>
@@ -6299,15 +6303,23 @@ function doPost(e) {
 
       const totalWeight = weightPerUnit * qty;
       const materialCostTotal = Math.round(totalWeight * pricePerGram);
+      const promo = db.config && db.config.promo;
+      const isPromoActive = Boolean(promo && promo.active && Number(promo.percent) > 0 && promo.scope === 'all');
+      const promoPercent = isPromoActive ? Math.min(100, Math.max(1, Number(promo.percent))) : 0;
+      const promoDiscount = isPromoActive
+        ? (promoPercent >= 100 ? materialCostTotal : Math.round(materialCostTotal * (promoPercent / 100)))
+        : 0;
+      const afterPromoMaterial = Math.max(0, materialCostTotal - promoDiscount);
+
       const deliveryMethod = document.querySelector('input[name="q-delivery"]:checked')?.value || 'ship';
       const shipCalc = calculateShippingFee(deliveryMethod, qty);
-      const preDiscount = materialCostTotal + startupFee + logoCalc.fee;
+      const preDiscount = afterPromoMaterial + startupFee + logoCalc.fee;
       const dob = document.getElementById('q-dob') ? document.getElementById('q-dob').value : '';
       const isBday = isBirthdayMonth(dob);
       const bdayDiscount = isBday ? Math.round(preDiscount * BIRTHDAY_DISCOUNT_RATE) : 0;
       const grandTotal = preDiscount - bdayDiscount + shipCalc.fee;
 
-      return { mat, infill, qty, weightPerUnit, totalWeight, estMinutesTotal, materialCostTotal, startupFee, sigType, logoCalc, deliveryMethod, shipCalc, dob, isBday, bdayDiscount, grandTotal };
+      return { mat, infill, qty, weightPerUnit, totalWeight, estMinutesTotal, materialCostTotal, isPromoActive, promoPercent, promoDiscount, afterPromoMaterial, startupFee, sigType, logoCalc, deliveryMethod, shipCalc, dob, isBday, bdayDiscount, grandTotal };
     }
 
     function updateQuoteCalculation() {
@@ -6331,6 +6343,17 @@ function doPost(e) {
       if (qShipVal) {
         qShipVal.textContent = q.shipCalc.feeText;
         qShipVal.className = q.shipCalc.isFree ? 'font-bold text-emerald-400' : 'font-bold text-cyan-300';
+      }
+
+      // CTKM discount display in Quote tab
+      const promoRow = document.getElementById('calc-promo-row');
+      if (promoRow) {
+        promoRow.classList.toggle('hidden', !q.isPromoActive);
+        promoRow.classList.toggle('flex', q.isPromoActive);
+        const promoLbl = document.getElementById('calc-promo-label');
+        const promoVal = document.getElementById('calc-promo-discount');
+        if (promoLbl) promoLbl.textContent = q.promoPercent >= 100 ? 'Khuyến mãi CTKM (FREE 100%):' : `Khuyến mãi CTKM (-${q.promoPercent}%):`;
+        if (promoVal) promoVal.textContent = '-' + formatVND(q.promoDiscount);
       }
 
       // Birthday discount display in Quote tab
@@ -6433,6 +6456,7 @@ function doPost(e) {
         return;
       }
 
+      const quotePromoTag = q.isPromoActive ? ` [CTKM -${q.promoPercent}%]` : '';
       const newOrder = {
         id: orderCode,
         date: getCurrentDateTimeStr(),
@@ -6441,14 +6465,14 @@ function doPost(e) {
         phone: custPhone,
         dob: dobCheck.value,
         address: custAddress,
-        detail: detailStr,
+        detail: detailStr + quotePromoTag,
         link3d: link3d,
         material: `${q.mat.name} — Màu: ${chosenQuoteColor}`,
         color: chosenQuoteColor,
         weightPerUnit: Number(q.weightPerUnit.toFixed(1)),
         qty: q.qty,
         totalWeight: Number(q.totalWeight.toFixed(1)),
-        subtotal: q.materialCostTotal,
+        subtotal: q.afterPromoMaterial,
         startupFee: q.startupFee,
         deliveryMethod: q.deliveryMethod,
         shippingFee: q.shipCalc.fee,
@@ -7630,6 +7654,7 @@ function doPost(e) {
       saveDatabase();
       renderAdminPromoPanel();
       renderShop();
+      updateQuoteCalculation();
       showToast('🎉 Đã BẬT khuyến mãi FREE 100% trên cửa hàng!', 'success');
     }
 
@@ -7643,6 +7668,7 @@ function doPost(e) {
       saveDatabase();
       renderAdminPromoPanel();
       renderShop();
+      updateQuoteCalculation();
       showToast(
         db.config.promo.active
           ? (db.config.promo.percent >= 100
@@ -7659,6 +7685,7 @@ function doPost(e) {
       saveDatabase();
       renderAdminPromoPanel();
       renderShop();
+      updateQuoteCalculation();
       showToast('Đã lưu cấu hình Chương trình Khuyến mãi!', 'success');
     }
 
