@@ -3677,14 +3677,15 @@
       }, 650);
     }
 
-    async function fetchDbFromCloud(showToastOnSuccess = false) {
+    async function fetchDbFromCloud(showToastOnSuccess = false, options = {}) {
       const url = getCloudUrl();
       if (!url) {
         setSyncStatus('offline', 'Chưa gắn Cloud');
         return false;
       }
 
-      setSyncStatus('syncing', 'Đang đồng bộ...');
+      const ordersOnly = Boolean(options && options.ordersOnly);
+      if (!ordersOnly) setSyncStatus('syncing', 'Đang đồng bộ...');
       try {
         const res = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), {
           method: 'GET',
@@ -3692,7 +3693,24 @@
         });
         const json = await res.json();
         if (json && json.status === 'ok' && json.data) {
-          db = normalizeDbSchema(json.data);
+          const incoming = normalizeDbSchema(json.data);
+          if (ordersOnly) {
+            // Chỉ cập nhật danh sách đơn hàng ngầm — KHÔNG ghi đè hay reset form sản phẩm/nhựa/cấu hình Admin đang nhập!
+            db.orders = incoming.orders || db.orders;
+            saveDatabase(true);
+            setSyncStatus('online', 'Cloud Đã Đồng Bộ');
+            if (isAdminLoggedIn) {
+              const totalRev = db.orders.reduce((s, o) => s + Number(o.total || 0), 0);
+              const statOrd = document.getElementById('stat-total-orders');
+              const statRev = document.getElementById('stat-revenue');
+              if (statOrd) statOrd.textContent = db.orders.length;
+              if (statRev) statRev.textContent = formatVND(totalRev);
+              renderAdminPendingConfirmPanel();
+              renderAdminOrders();
+            }
+            return true;
+          }
+          db = incoming;
           ensureDemoDesignProofs();
           saveDatabase(true);
           syncAuthAndAdminVisibility();
@@ -9492,7 +9510,7 @@ function doPost(e) {
       checkAndShowAdminLiveOrderPopup();
       adminLiveOrderPollTimer = setInterval(async () => {
         if (!currentUser || !isAdminEmail(currentUser.email)) return;
-        await fetchDbFromCloud(false);
+        await fetchDbFromCloud(false, { ordersOnly: true });
         checkAndShowAdminLiveOrderPopup();
       }, 6000);
     }
