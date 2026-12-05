@@ -272,9 +272,9 @@
               <span>NCT</span>
               <span class="brand-gradient-text bg-gradient-to-r from-cyan-400 to-orange-400 bg-clip-text text-transparent">3D SHOP</span>
             </div>
-            <div class="text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-cyan-300/90 mt-1 flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse inline-block"></span>
-              Print Everything You Want
+            <div class="text-[8px] sm:text-[11px] font-bold tracking-normal sm:tracking-widest uppercase text-cyan-300/90 mt-1 flex items-center gap-1 truncate">
+              <span class="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse inline-block shrink-0"></span>
+              <span class="truncate">Print Everything You Want</span>
             </div>
           </div>
         </button>
@@ -2665,41 +2665,58 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: XÁC NHẬN NHANH ĐƠN HÀNG TỪ EMAIL (NHẬP MK CẤP 2) ==================== -->
+  <!-- ==================== MODAL: XÁC NHẬN NHANH ĐƠN HÀNG TỪ EMAIL (NỀN MỜ + NHẬP MK CẤP 2 -> OK) ==================== -->
   <div id="quick-confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-4">
-    <div class="bg-slate-900 border border-cyan-500/40 rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-lg shrink-0">
-            <i class="fa-solid fa-shield-halved"></i>
+    <div class="relative max-w-lg w-full">
+      <!-- LỚP PHÍA SAU: BẢNG XÁC NHẬN ĐƠN HÀNG (MỜ KHI CHƯA NHẬP MK CẤP 2) -->
+      <div id="qc-confirm-card" class="bg-slate-900 border-2 border-amber-400/70 rounded-3xl w-full p-5 sm:p-6 shadow-2xl space-y-4 transition-all duration-300 blur-md pointer-events-none select-none opacity-60">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-400 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-bell"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-extrabold text-amber-300 text-base">Xác Nhận Thanh Toán Đơn Hàng</h3>
+              <p class="text-[11px] text-slate-400">Chọn trạng thái xác nhận cho đơn hàng bên dưới</p>
+            </div>
           </div>
-          <div>
-            <h3 class="font-display font-extrabold text-white text-base">Xác Nhận Thanh Toán Nhanh</h3>
-            <p class="text-[11px] text-slate-400">Nhập mật khẩu cấp 2 để duyệt hoặc hủy đơn ngay</p>
-          </div>
+          <button type="button" onclick="closeQuickConfirmModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
         </div>
-        <button type="button" onclick="closeQuickConfirmModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+
+        <div id="qc-order-summary" class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2 text-xs"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+          <button type="button" id="qc-approve-btn" onclick="submitQuickConfirmFromEmail('approve')" class="py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition shadow-lg flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-circle-check"></i> Đã Thanh Toán
+          </button>
+          <button type="button" id="qc-unpaid-btn" onclick="submitQuickConfirmFromEmail('unpaid')" class="py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition shadow-lg flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-clock"></i> Chưa Thanh Toán
+          </button>
+          <button type="button" id="qc-reject-btn" onclick="submitQuickConfirmFromEmail('cancel')" class="py-3 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-black text-xs transition shadow-lg flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-trash-can"></i> Hủy Đơn Hàng
+          </button>
+        </div>
       </div>
 
-      <div id="qc-order-summary" class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2 text-xs"></div>
-
-      <div class="space-y-2">
-        <label class="block text-xs font-bold text-slate-300">Mật khẩu cấp 2 Admin *</label>
-        <input id="qc-admin-pass" name="nct_qc_l2_pin" type="password" autocomplete="new-password" placeholder="Nhập mật khẩu cấp 2..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:ring-2 focus:ring-cyan-500" />
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
-        <button type="button" id="qc-approve-btn" onclick="submitQuickConfirmFromEmail('approve')" class="py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition shadow-lg flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-circle-check"></i> Đã Thanh Toán
-        </button>
-        <button type="button" id="qc-unpaid-btn" onclick="submitQuickConfirmFromEmail('unpaid')" class="py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition shadow-lg flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-clock"></i> Chưa Thanh Toán
-        </button>
-        <button type="button" id="qc-reject-btn" onclick="submitQuickConfirmFromEmail('cancel')" class="py-3 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-black text-xs transition shadow-lg flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-trash-can"></i> Hủy Đơn Hàng
-        </button>
+      <!-- LỚP PHÍA TRƯỚC: Ô NHẬP MK CẤP 2 + NÚT OK (HIỆN NỔI LÊN TRÊN BẢNG MỜ) -->
+      <div id="qc-pass-overlay" class="absolute inset-0 z-10 flex items-center justify-center p-4">
+        <form onsubmit="unlockQuickConfirmModal(event)" autocomplete="off" class="bg-slate-900/95 border-2 border-cyan-400/70 rounded-2xl max-w-xs w-full p-5 shadow-2xl space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-cyan-400"></i>
+              <h4 class="font-display font-extrabold text-white text-sm">Nhập Mật Khẩu Cấp 2</h4>
+            </div>
+            <button type="button" onclick="closeQuickConfirmModal()" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <input id="qc-admin-pass" name="nct_qc_l2_pin" type="password" autocomplete="new-password" required placeholder="Nhập mật khẩu cấp 2..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:ring-2 focus:ring-cyan-500" />
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-black text-sm transition shadow-lg">
+            OK
+          </button>
+        </form>
       </div>
     </div>
   </div>
@@ -4719,8 +4736,14 @@ function doPost(e) {
 
       container.innerHTML = myOrders.map(order => {
         const normalizedStatus = order.status === 'Chờ xác nhận' ? 'Đang chờ thanh toán' : (order.status || 'Đang chờ thanh toán');
+        const isCancelledOrder = normalizedStatus === 'Đã hủy' || normalizedStatus === 'Đã hủy (Không xác nhận)' || order.paymentRejected === true;
         const curIdx = Math.max(0, ORDER_STEPS.indexOf(normalizedStatus));
-        const stepsHtml = ORDER_STEPS.map((st, idx) => {
+        const stepsHtml = isCancelledOrder
+          ? `<div class="w-full py-2.5 px-4 rounded-xl bg-rose-500/10 border border-rose-500/35 text-rose-300 text-xs font-extrabold flex items-center justify-center gap-2">
+               <i class="fa-solid fa-circle-xmark text-base text-rose-400"></i>
+               <span>ĐƠN HÀNG ĐÃ HỦY</span>
+             </div>`
+          : ORDER_STEPS.map((st, idx) => {
           const done = idx <= curIdx;
           const isCur = idx === curIdx;
           const isWaitingPay = idx === 0 && curIdx === 0;
@@ -4804,7 +4827,11 @@ function doPost(e) {
                 <div class="text-xs text-slate-400 mt-1"><i class="fa-regular fa-clock mr-1"></i>Đặt lúc: ${escapeHtmlSafe(order.date)}</div>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                ${normalizedStatus === 'Đang chờ thanh toán'
+                ${isCancelledOrder
+                  ? `<button type="button" onclick="openSuccessModal('${order.id}')" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 border border-cyan-500/40 text-cyan-300 text-xs font-extrabold transition flex items-center gap-1.5">
+                      <i class="fa-solid fa-rotate-right"></i> Thanh Toán Lại
+                    </button>`
+                  : (normalizedStatus === 'Đang chờ thanh toán'
                   ? `<button type="button" onclick="openSuccessModal('${order.id}')" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 text-xs font-black transition flex items-center gap-1.5 shadow-md">
                       <i class="fa-solid fa-qrcode"></i> Thanh Toán
                     </button>
@@ -4818,7 +4845,7 @@ function doPost(e) {
                           : '')}
                     <button type="button" onclick="openBillModal('${order.id}')" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 border border-slate-700 text-slate-200 text-xs font-bold transition flex items-center gap-1.5">
                       <i class="fa-solid fa-print"></i> 🖨️ In Bill
-                    </button>`}
+                    </button>`)}
               </div>
             </div>
 
@@ -4836,7 +4863,7 @@ function doPost(e) {
                   ${renderSignatureBadgeHtml(order.signature)}
                   ${order.isBirthdayPromo ? `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-pink-500/15 border border-pink-500/30 text-pink-300 text-xs font-bold mt-1.5">🎂 Ưu đãi sinh nhật: -20% (-${formatVND(order.birthdayDiscount)})</div>` : ''}
                   ${order.note ? `<div class="text-amber-300/90 mt-1"><i class="fa-solid fa-note-sticky mr-1"></i>Ghi chú: ${escapeHtmlSafe(order.note)}</div>` : ''}
-                  ${order.paymentNote ? `<div class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold ${order.paymentMismatch ? 'bg-rose-500/15 border border-rose-500/40 text-rose-300' : 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-300'}">${escapeHtmlSafe(order.paymentNote)}</div>` : ''}
+                  ${order.paymentNote ? `<div class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold ${(order.paymentMismatch || isCancelledOrder) ? 'bg-rose-500/15 border border-rose-500/40 text-rose-300' : 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-300'}">${escapeHtmlSafe(order.paymentNote)}</div>` : ''}
                 </div>
               </div>
               <div class="sm:col-span-4 sm:text-right flex flex-col justify-between">
@@ -6594,6 +6621,7 @@ function doPost(e) {
         headerIcon.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
         headerTitle.className = 'font-display text-base sm:text-lg font-extrabold text-rose-400';
         headerTitle.textContent = 'ĐƠN HÀNG ĐÃ BỊ HỦY';
+        headerSub.classList.remove('hidden');
         headerSub.textContent = 'Đơn hàng này đã bị hủy. Bạn có thể bấm Thanh Toán Lại nếu muốn tiếp tục mua.';
         totalEl.className = 'text-lg sm:text-xl font-black text-rose-400';
 
@@ -6619,6 +6647,7 @@ function doPost(e) {
         headerIcon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
         headerTitle.className = 'font-display text-base sm:text-lg font-extrabold text-emerald-400';
         headerTitle.textContent = 'ĐÃ THANH TOÁN THÀNH CÔNG';
+        headerSub.classList.remove('hidden');
         headerSub.textContent = 'Shop đã nhận được thanh toán của bạn. Cảm ơn bạn đã đặt hàng!';
         totalEl.className = 'text-lg sm:text-xl font-black text-emerald-400';
 
@@ -6637,9 +6666,8 @@ function doPost(e) {
         headerIcon.innerHTML = '<i class="fa-solid fa-clock"></i>';
         headerTitle.className = 'font-display text-base sm:text-lg font-extrabold text-amber-400';
         headerTitle.textContent = isUnpaidAlert ? 'CHƯA NHẬN ĐƯỢC THANH TOÁN' : 'CHỜ SHOP XÁC NHẬN ĐƠN HÀNG';
-        headerSub.textContent = isUnpaidAlert
-          ? 'Shop kiểm tra chưa thấy tiền chuyển khoản — vui lòng quét lại mã VietQR bên dưới!'
-          : 'Quét mã VietQR bên dưới. Đơn có báo Gmail sẽ tự duyệt, đơn nhỏ Shop sẽ xác nhận ngay!';
+        headerSub.textContent = isUnpaidAlert ? 'Shop kiểm tra chưa thấy tiền chuyển khoản — vui lòng quét lại mã VietQR!' : '';
+        headerSub.classList.toggle('hidden', !isUnpaidAlert);
         totalEl.className = 'text-lg sm:text-xl font-black text-orange-400';
 
         if (qrCard) qrCard.classList.remove('hidden');
@@ -9571,11 +9599,35 @@ function doPost(e) {
       }
     }
 
+    let quickConfirmUnlockedPass = '';
+
+    function unlockQuickConfirmModal(e) {
+      if (e) e.preventDefault();
+      const passEl = document.getElementById('qc-admin-pass');
+      const pass = (passEl?.value || '').trim();
+      const expectedPass = String((db.config && db.config.adminPass) || '123456');
+      if (pass !== expectedPass) {
+        showToast('Sai mật khẩu cấp 2! Vui lòng kiểm tra lại.', 'error');
+        if (passEl) { passEl.value = ''; passEl.focus(); }
+        return;
+      }
+      quickConfirmUnlockedPass = pass;
+      isAdminLevel2Unlocked = true;
+      const overlay = document.getElementById('qc-pass-overlay');
+      const card = document.getElementById('qc-confirm-card');
+      if (overlay) overlay.classList.add('hidden');
+      if (card) card.classList.remove('blur-md', 'pointer-events-none', 'select-none', 'opacity-60');
+      showToast('Đã mở khóa bảng xác nhận đơn hàng!', 'success');
+    }
+
     function openQuickConfirmModal(orderId, preferredDecision) {
       quickConfirmTargetOrderId = orderId;
+      quickConfirmUnlockedPass = isAdminLevel2Unlocked ? String((db.config && db.config.adminPass) || '123456') : '';
       const order = (db.orders || []).find(o => o.id === orderId);
       const sumEl = document.getElementById('qc-order-summary');
       const passEl = document.getElementById('qc-admin-pass');
+      const overlay = document.getElementById('qc-pass-overlay');
+      const card = document.getElementById('qc-confirm-card');
       if (passEl) passEl.value = '';
       if (!order) {
         if (sumEl) {
@@ -9596,11 +9648,18 @@ function doPost(e) {
             </div>`;
         }
       }
+      if (isAdminLevel2Unlocked) {
+        if (overlay) overlay.classList.add('hidden');
+        if (card) card.classList.remove('blur-md', 'pointer-events-none', 'select-none', 'opacity-60');
+      } else {
+        if (overlay) overlay.classList.remove('hidden');
+        if (card) card.classList.add('blur-md', 'pointer-events-none', 'select-none', 'opacity-60');
+      }
       const modal = document.getElementById('quick-confirm-modal');
       if (modal) {
         modal.classList.remove('hidden');
         modal.classList.add('flex');
-        setTimeout(() => passEl && passEl.focus(), 100);
+        if (!isAdminLevel2Unlocked) setTimeout(() => passEl && passEl.focus(), 100);
       }
     }
 
@@ -9619,10 +9678,9 @@ function doPost(e) {
     }
 
     async function submitQuickConfirmFromEmail(decision) {
-      const pass = (document.getElementById('qc-admin-pass')?.value || '').trim();
+      const pass = quickConfirmUnlockedPass || (document.getElementById('qc-admin-pass')?.value || '').trim();
       if (!pass) {
-        showToast('Vui lòng nhập mật khẩu cấp 2 Admin!', 'error');
-        document.getElementById('qc-admin-pass')?.focus();
+        showToast('Vui lòng nhập mật khẩu cấp 2 và bấm OK trước!', 'error');
         return;
       }
       if (!quickConfirmTargetOrderId) return;
