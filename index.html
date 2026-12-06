@@ -3415,6 +3415,18 @@
       modal.classList.remove('flex');
     }
 
+    function isAndroidInAppBrowser() {
+      const ua = navigator.userAgent || '';
+      const isAndroid = /Android/i.test(ua);
+      if (!isAndroid) return false;
+      return /Zalo|FBAN|FBAV|Instagram|Line|MicroMessenger|; wv\)/i.test(ua);
+    }
+
+    function openInAndroidChrome() {
+      const target = window.location.href.replace(/^https?:\/\//i, '');
+      window.location.href = `intent://${target}#Intent;scheme=https;package=com.android.chrome;end`;
+    }
+
     function initOfficialGoogleButton() {
       const hardClientId = (typeof GOOGLE_OAUTH_CLIENT_ID === 'string') ? GOOGLE_OAUTH_CLIENT_ID.trim() : '';
       const clientId = hardClientId || ((db.config && db.config.googleClientId) ? db.config.googleClientId.trim() : '');
@@ -3431,17 +3443,32 @@
 
       if (missingNotice) missingNotice.classList.add('hidden');
 
+      if (isAndroidInAppBrowser()) {
+        wrapper.classList.remove('hidden');
+        target.innerHTML = `
+          <div class="w-full p-3.5 rounded-2xl bg-amber-500/15 border border-amber-400/50 text-amber-200 text-xs space-y-2.5 text-center">
+            <div class="font-extrabold text-amber-300"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Trình duyệt trong Zalo / Facebook chặn Đăng nhập Google!</div>
+            <p class="text-[11px] text-slate-300">Trên điện thoại Android, vui lòng mở link bằng <strong>Google Chrome</strong> để đăng nhập không bị trắng màn hình.</p>
+            <button type="button" onclick="openInAndroidChrome()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-black text-xs shadow-lg flex items-center justify-center gap-1.5">
+              <i class="fa-brands fa-chrome"></i> Mở Bằng Trình Duyệt Chrome Ngay
+            </button>
+          </div>`;
+        return;
+      }
+
       if (window.google && google.accounts && google.accounts.id) {
         wrapper.classList.remove('hidden');
         target.innerHTML = '';
         google.accounts.id.initialize({
           client_id: clientId,
-          callback: handleGoogleCredentialResponse
+          callback: handleGoogleCredentialResponse,
+          ux_mode: 'popup'
         });
+        const btnW = Math.max(220, Math.min(320, (window.innerWidth || 360) - 80));
         google.accounts.id.renderButton(target, {
           theme: 'outline',
           size: 'large',
-          width: 320,
+          width: btnW,
           text: 'signin_with',
           locale: 'vi'
         });
@@ -3455,8 +3482,9 @@
     }
 
     function parseJwtPayload(token) {
-      const base64Url = token.split('.')[1];
-      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const base64Url = String(token || '').split('.')[1] || '';
+      let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      while (base64.length % 4 !== 0) base64 += '=';
       const jsonPayload = decodeURIComponent(atob(base64).split('').map(c =>
         '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
       ).join(''));
